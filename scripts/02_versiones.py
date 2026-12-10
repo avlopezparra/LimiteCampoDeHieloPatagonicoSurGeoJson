@@ -67,9 +67,9 @@ escribe(OUT / 'laguna_del_desierto.geojson',
 # ---------- cadenas: cada límite como una sola línea desde un vértice de la frontera de la base hasta el Daudet ----------
 ch_chile = une(tramo(T['chile_pre1998_secB'], CUMBRE, C), tramo(T['chile_pre1998_secA'], C, DA))
 a98A = tramo(T['acuerdo1998_secA'], S, DA)
-# La frontera de la base llega a la esquina del Fitz Roy por una diagonal que no pasa por la cumbre (queda a unos 390 m). A pedido del autor,
-# cada límite sale del vértice anterior de la base (VFR) en línea recta a la cumbre y de ahí sigue el tramo de 1998.
-VFR = FN[-3]; K6V = lambda x: [VFR] + tramo(K6, CUMBRE, x)
+# Al norte del Fitz Roy la frontera de la base es muy esquemática y no pasa por la cumbre (queda a unos 390 m). A pedido del autor, los límites usan ahí
+# el «Límite reclamado por Argentina» del KML de la Laguna del Desierto (la línea del laudo de 1994) desde el vértice LDN de la base hasta la cumbre, y de ahí el tramo de 1998.
+K6V = lambda x: une(ar_ldd[::-1], tramo(K6, CUMBRE, x))
 CAD = {
     'limite_1898': une(K6V(J), tramo(t98, J, DA)),
     'chile_pre1994': une(ch_ldd[::-1], ch_chile),

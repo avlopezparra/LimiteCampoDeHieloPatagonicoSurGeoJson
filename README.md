@@ -67,7 +67,7 @@ Otros archivos de la categoría, no usados como geometría: mapas históricos es
 8. **Regiones.** Santa Cruz sigue a Argentina. El límite Aysén–Magallanes de la base termina en la frontera en −73,1412; −49,2158, apuntando al Fitz Roy (su prolongación recta pasa a unos 400 m de la cumbre). Donde Chile gana terreno al este de ese punto, el límite regional se prolonga en línea recta 9,43 km hasta la cumbre del Fitz Roy; cada trozo ganado va a la región con la que tiene contacto. Así, el Campo de Hielo Sur queda en Magallanes y la Laguna del Desierto se reparte: al norte de esa recta, Aysén; al sur, Magallanes. Las astillas de Santa Cruz que la base trae al oeste de la frontera (unos 80 m² cada una) pasan a la región chilena vecina.
 
 9. **Paralelo del punto B.** El Acuerdo de 1998 dice que desde el punto B la línea sigue por el paralelo hacia el oeste. En el KML ese borde norte de la Sección B bajaba 805 m en su extremo oeste; ese vértice se llevó a la latitud del punto B (−49,283931) para que el borde quede recto.
-10. **Llegada al Fitz Roy (solo en `versiones/` y `chs_limites_por_version.geojson`).** La frontera de la base llega a la esquina del Fitz Roy por una diagonal que no pasa por la cumbre (queda a unos 390 m). A pedido del autor, cada límite sale del vértice anterior de la base (−73,0898; −49,2530) en línea recta a la cumbre y de ahí sigue el tramo de 1998.
+10. **Al norte del Fitz Roy (solo en `versiones/` y `chs_limites_por_version.geojson`).** La frontera de la base es ahí muy esquemática y no pasa por la cumbre (queda a unos 390 m). A pedido del autor, entre el vértice de la base donde se juntan las dos pretensiones de la Laguna del Desierto (−49,0°) y la cumbre, los límites usan el «Límite reclamado por Argentina» del KML 4 (la línea del laudo de 1994), y desde la cumbre el tramo de 1998. Por eso todas las versiones, salvo la anterior a 1994, le restan 1,47 km² a Aysén respecto de la base.
 11. **Tramo final hacia el Daudet (solo en `versiones/` y `chs_limites_por_version.geojson`).** Ahí los trazados y la frontera de la base dibujan el mismo cordón con formas distintas y dejaban franjas delgadas. A pedido del autor, cada límite termina siguiendo la frontera de la base desde donde se le acerca a menos de 500 m: la pretensión argentina y la poligonal de 1991 en sus últimos 9 km, y la Sección A de 1998 en sus últimos 34 km. Los trazados de `chs_trazados.geojson` y las zonas conservan la geometría del KML. El detalle está en `resumen_versiones.json` (`tramo_final_pegado_a_la_base`).
 
 Salvo los pasos 9 a 11, no se suaviza ni se redibuja ningún trazado. El detalle de cada ajuste está en `comprobaciones/resumen_trazados.json` y `resumen_versiones.json`.
@@ -95,12 +95,12 @@ En la base, el polígono indeterminado de Natural Earth (1455,39 km²) no es de 
 
 | Versión | Chile | Argentina | Magallanes | Aysén | Santa Cruz | Pendiente |
 |---|---|---|---|---|---|---|
-| `acuerdo_1998` | +6,15 | +8,50 | +6,15 | 0 | +8,50 | 1440,75 |
-| `cartografia_argentina` | −582,36 | +2037,75 | −582,36 | 0 | +2037,75 | |
-| `cartografia_chilena_1994_1998` | +1961,27 | −505,88 | +1961,27 | 0 | −505,88 | |
+| `acuerdo_1998` | +2,58 | +12,07 | +4,05 | −1,47 | +12,07 | 1440,75 |
+| `cartografia_argentina` | −585,93 | +2041,32 | −584,46 | −1,47 | +2041,32 | |
+| `cartografia_chilena_1994_1998` | +1957,75 | −502,36 | +1959,22 | −1,47 | −502,36 | |
 | `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1977,43 | +462,83 | −984,87 | |
-| `poligonal_1991` | +486,53 | +968,99 | +486,53 | 0 | +968,99 | |
-| `limite_1898` | +2221,43 | −766,04 | +2221,43 | 0 | −766,04 | |
+| `poligonal_1991` | +482,96 | +972,56 | +484,43 | −1,47 | +972,56 | |
+| `limite_1898` | +2217,86 | −762,47 | +2219,33 | −1,47 | −762,47 | |
 
 ### Diferencias entre versiones
 
@@ -108,13 +108,13 @@ Cada celda es lo que es chileno según el límite de la fila y argentino según 
 
 | Chileno según ↓ / argentino según → | 1898 | Chile pre-1994 | Chile 1994–1998 | Argentina | Poligonal 1991 | 1998 + B chilena | 1998 + B argentina |
 |---|---|---|---|---|---|---|---|
-| **1898** | | 369,55 | 369,55 | 2804,02 | 1735,13 | 775,61 | 2215,98 |
-| **Chile pre-1994** | 588,38 | | 478,99 | 3022,75 | 1961,82 | 995,35 | 2436,11 |
-| **Chile 1994–1998** | 109,38 | 0 | | 2543,76 | 1482,83 | 516,36 | 1957,12 |
-| **Argentina** | 0,23 | 0,14 | 0,14 | | 2,39 | 6,07 | 6,09 |
-| **Poligonal 1991** | 0,03 | 7,88 | 7,88 | 1070,93 | | 140,67 | 686,62 |
-| **1998 + B chilena** | 1,08 | 2,00 | 2,00 | 2035,33 | 1101,21 | | 1440,76 |
-| **1998 + B argentina** | 0,70 | 2,00 | 2,00 | 594,59 | 206,26 | 0 | |
+| **1898** | | 369,53 | 369,53 | 2804,02 | 1735,13 | 775,61 | 2215,98 |
+| **Chile pre-1994** | 591,92 | | 482,54 | 3026,29 | 1965,37 | 998,90 | 2439,66 |
+| **Chile 1994–1998** | 109,41 | 0,03 | | 2543,78 | 1482,86 | 516,39 | 1957,14 |
+| **Argentina** | 0,23 | 0,11 | 0,11 | | 2,39 | 6,07 | 6,09 |
+| **Poligonal 1991** | 0,03 | 7,85 | 7,85 | 1070,93 | | 140,67 | 686,62 |
+| **1998 + B chilena** | 1,08 | 1,97 | 1,97 | 2035,33 | 1101,21 | | 1440,76 |
+| **1998 + B argentina** | 0,70 | 1,97 | 1,97 | 594,59 | 206,26 | 0 | |
 
 Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen el mismo cordón se cruzan.
 

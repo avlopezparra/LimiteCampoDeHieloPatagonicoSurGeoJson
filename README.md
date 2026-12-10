@@ -13,6 +13,10 @@ Requiere Python con `shapely`, `pyproj` y `matplotlib`. Los scripts leen la base
 
 El archivo `CATALOGO.md` lista todos los GeoJSON, con sus propiedades y cuándo usar cada uno.
 
+### Skill para Claude
+
+`skill/campo-de-hielo-sur/SKILL.md` es una skill para Claude con el contexto histórico de cada trazado (resumido del artículo de Wikipedia «Litigio del campo de hielo patagónico sur») y qué archivo usar en cada caso. Para instalarla, copia la carpeta `campo-de-hielo-sur` a `~/.claude/skills/`.
+
 ### Una entidad por archivo
 
 Además de los archivos de conjunto, cada trazado, límite, zona y comparación va solo en su propio archivo: `geojson/trazados/`, `geojson/limites/`, `geojson/zonas/` y `geojson/comparaciones/` (y lo mismo en `shp/` y `kml/`). Por ejemplo, las dos zonas del triángulo norte combinadas son `zonas/triangulo_norte_combinado`.

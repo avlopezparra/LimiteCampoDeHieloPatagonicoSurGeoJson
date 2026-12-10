@@ -385,3 +385,14 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 | `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
 | `AR-Z` | Provincia de Santa Cruz (+489.99 km² respecto de la base) | 242893.3 km² |
 | `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 482.57 km² |
+
+## Una entidad por archivo
+
+Las mismas entidades de los archivos de arriba, cada una sola en su archivo `geojson/<carpeta>/<id>.geojson` (igual en `shp/` y `kml/`). Usar cuando se necesita un solo trazado o una sola área.
+
+| Carpeta | Sale de | Archivos (`<id>`) |
+|---|---|---|
+| `geojson/trazados/` | `chs_trazados.geojson` | `acuerdo1998_secA`, `acuerdo1998_secB_fitzroy`, `argentina_post1998`, `argentina_pre1998_secA`, `argentina_pre1998_secB`, `chile_post1998`, `chile_pre1998_secA`, `chile_pre1998_secB`, `linea_moreno_torre_post1998`, `poligonal_1991`, `traza_hitos_1898` |
+| `geojson/limites/` | `chs_limites_por_version.geojson` | `acuerdo_1998_B_argentina`, `acuerdo_1998_B_chilena`, `argentina`, `chile_1994_1998`, `chile_pre1994`, `limite_1898`, `limite_1898_con_laguna`, `poligonal_1991`, `poligonal_1991_con_laguna` |
+| `geojson/zonas/` | `chs_zonas.geojson`, `chs_zonas_agregadas.geojson` | `excedente_argentino_pre1998`, `secA_pre1998_al_este_de_1998`, `secA_pre1998_al_oeste_de_1998`, `triangulo_norte_combinado`, `zona_B_norte_linea_moreno_torre`, `zona_B_post1998`, `zona_B_sur`, `zona_pre1998_secA`, `zona_pre1998_secB` |
+| `geojson/comparaciones/` | `chs_comparaciones.geojson` | `acuerdo_1998_B_chilena__vs__acuerdo_1998_B_argentina`, `argentina__vs__acuerdo_1998_B_argentina`, `argentina__vs__acuerdo_1998_B_chilena`, `argentina__vs__chile_1994_1998`, `argentina__vs__chile_pre1994`, `argentina__vs__limite_1898`, `argentina__vs__limite_1898_con_laguna`, `argentina__vs__poligonal_1991`, `argentina__vs__poligonal_1991_con_laguna`, `chile_1994_1998__vs__acuerdo_1998_B_argentina`, `chile_1994_1998__vs__acuerdo_1998_B_chilena`, `chile_1994_1998__vs__poligonal_1991`, `limite_1898__vs__acuerdo_1998_B_argentina`, `limite_1898__vs__acuerdo_1998_B_chilena`, `limite_1898__vs__chile_1994_1998`, `limite_1898__vs__poligonal_1991`, `poligonal_1991__vs__acuerdo_1998_B_argentina`, `poligonal_1991__vs__acuerdo_1998_B_chilena` |

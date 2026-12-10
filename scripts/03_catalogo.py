@@ -21,6 +21,12 @@ QUE = {   # archivo -> (qué es, cuándo usarlo)
     'chs_hitos_1898.geojson': ('Hitos de 1898 (puntos del KML).', 'Para rotular el límite histórico.'),
 }
 VER = 'Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versión del límite; fuera de la zona, la geometría es la de la base. Si hay zona en disputa o pendiente, viene como entidad aparte (`nivel` = `pendiente`) y no pertenece a ningún país ni región.'
+# Cada trazado, límite y zona también va solo en su archivo (las comparaciones las separa 02_versiones.py)
+SEP = {'trazados': ['chs_trazados.geojson'], 'limites': ['chs_limites_por_version.geojson'], 'zonas': ['chs_zonas.geojson', 'chs_zonas_agregadas.geojson'], 'comparaciones': ['chs_comparaciones.geojson']}
+for carpeta, origenes in SEP.items():
+    (AQUI / 'geojson' / carpeta).mkdir(exist_ok=True)
+    for x in [x for o in origenes for x in json.load(open(AQUI / 'geojson' / o, encoding='utf-8'))['features']]:
+        json.dump(dict(type='FeatureCollection', features=[x]), open(AQUI / 'geojson' / carpeta / (x['properties']['id'] + '.geojson'), 'w', encoding='utf-8'), ensure_ascii=False)
 rot = lambda p: p.get('id') or p.get('codigo') or p.get('nombre_kml') or p.get('nombre') or ''
 num = lambda p: ' — '.join(f'{p[k]} {u}' for k, u in (('km2', 'km²'), ('largo_km', 'km')) if p.get(k) is not None)
 
@@ -35,7 +41,7 @@ o = ['# Catálogo de GeoJSON', '',
      '- **Base cartográfica:** Natural Earth 10m v5.1.0 con la frontera Chile–Argentina rehecha desde LSIB (no es Natural Earth 6). Los países y regiones de `versiones/` calzan vértice a vértice con esa base fuera de la zona.',
      '- **Otros formatos:** `shp/` y `kml/` repiten cada archivo de `geojson/` con el mismo nombre y la misma geometría; en los shapefiles los nombres de campo van acortados a 10 caracteres (ver `README.md`).',
      '- **No usar** `chs_trazados_kml.geojson` para armar polígonos: sus extremos no calzan.', '']
-for f in sorted((AQUI / 'geojson').rglob('*.geojson'), key=lambda f: (f.parent.name == 'versiones', f.name)):
+for f in sorted([f for f in (AQUI / 'geojson').rglob('*.geojson') if f.parent.name not in SEP], key=lambda f: (f.parent.name == 'versiones', f.name)):
     fs = json.load(open(f, encoding='utf-8'))['features']; rel = f.relative_to(AQUI).as_posix()
     que, cuando = QUE.get(f.name, (VER, 'Para un mapa de países o regiones con este límite.'))
     o += [f'## `{rel}`', '', que, '', f'- **Cuándo usarlo:** {cuando}', f"- **Geometría:** {', '.join(sorted({x['geometry']['type'] for x in fs}))}; {len(fs)} entidades.",
@@ -50,5 +56,11 @@ for f in sorted((AQUI / 'geojson').rglob('*.geojson'), key=lambda f: (f.parent.n
             o.append(f"| `{rot(p)}` | {d} | {num(p)} |")
         o.append('')
 (AQUI / 'CATALOGO.md').write_text('\n'.join(o), encoding='utf-8', newline='\n')
-assert len(list((AQUI / 'geojson').rglob('*.geojson'))) == sum(l.startswith('## `geojson/') for l in o)
+o += ['## Una entidad por archivo', '', 'Las mismas entidades de los archivos de arriba, cada una sola en su archivo `geojson/<carpeta>/<id>.geojson` (igual en `shp/` y `kml/`). Usar cuando se necesita un solo trazado o una sola área.', '',
+      '| Carpeta | Sale de | Archivos (`<id>`) |', '|---|---|---|']
+for carpeta, origenes in SEP.items():
+    o.append(f"| `geojson/{carpeta}/` | {', '.join(f'`{x}`' for x in origenes)} | {', '.join(f'`{f.stem}`' for f in sorted((AQUI / 'geojson' / carpeta).glob('*.geojson')))} |")
+o.append('')
+(AQUI / 'CATALOGO.md').write_text('\n'.join(o), encoding='utf-8', newline='\n')
+assert len([f for f in (AQUI / 'geojson').rglob('*.geojson') if f.parent.name not in SEP]) == sum(l.startswith('## `geojson/') for l in o)
 print('CATALOGO.md:', len(o), 'líneas')

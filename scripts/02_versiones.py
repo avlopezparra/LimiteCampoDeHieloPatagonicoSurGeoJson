@@ -214,7 +214,9 @@ for a, b in PARES:
     COMPAR.append(dict(type='Feature', geometry=mapping(unary_union([ab, ba])), properties=dict(id=f'{a}__vs__{b}', linea_1=a, linea_2=b, nombre=f'Área entre «{DESC[a]}» y «{DESC[b]}»',
                        incluye_laguna_del_desierto=b in PARES[-3][1] + PARES[-2][1] + PARES[-1][1] and b != 'argentina' and (b.endswith('laguna') or b == 'chile_pre1994'),
                        km2=round(km2(ab) + km2(ba), 2), km2_chileno_segun_linea_1=round(km2(ab), 2), km2_chileno_segun_linea_2=round(km2(ba), 2))))
-escribe(OUT / 'chs_comparaciones.geojson', COMPAR); RES['comparaciones_km2'] = {f['properties']['id']: f['properties']['km2'] for f in COMPAR}
+escribe(OUT / 'chs_comparaciones.geojson', COMPAR); (OUT / 'comparaciones').mkdir(exist_ok=True)
+for f in COMPAR: escribe(OUT / 'comparaciones' / (f['properties']['id'] + '.geojson'), [f])      # la misma área, un archivo por par
+RES['comparaciones_km2'] = {f['properties']['id']: f['properties']['km2'] for f in COMPAR}
 RES['diferencias_km2'] = dict(lectura='fila = límite según el cual es chileno; columna = límite según el cual es argentino', matriz=MAT)
 json.dump(RES, open(COMP / 'resumen_versiones.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 

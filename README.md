@@ -13,6 +13,10 @@ Requiere Python con `shapely`, `pyproj` y `matplotlib`. Los scripts leen la base
 
 El archivo `CATALOGO.md` lista todos los GeoJSON, con sus propiedades y cuándo usar cada uno.
 
+### Una entidad por archivo
+
+Además de los archivos de conjunto, cada trazado, límite, zona y comparación va solo en su propio archivo: `geojson/trazados/`, `geojson/limites/`, `geojson/zonas/` y `geojson/comparaciones/` (y lo mismo en `shp/` y `kml/`). Por ejemplo, las dos zonas del triángulo norte combinadas son `zonas/triangulo_norte_combinado`.
+
 ### Otros formatos
 
 Las carpetas `shp/` y `kml/` traen los mismos datos que `geojson/`, archivo por archivo y con la misma geometría (WGS84). Las genera `scripts/04_shp_y_kml.py`.
@@ -159,7 +163,7 @@ Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen e
 
 ### Comparaciones entre pares de límites
 
-«Más al este el primero» es lo que el primer límite deja en Chile y el segundo en Argentina; «más al este el segundo», lo contrario. El área total de cada par, como un solo polígono, está en `chs_comparaciones.geojson` (imagen en `comprobaciones/comparaciones.png`); las dos mitades por separado, en `chs_diferencias_entre_versiones.geojson`.
+«Más al este el primero» es lo que el primer límite deja en Chile y el segundo en Argentina; «más al este el segundo», lo contrario. El área total de cada par, como un solo polígono, está en `chs_comparaciones.geojson` y también sola en su propio archivo en `geojson/comparaciones/<línea 1>__vs__<línea 2>.geojson` (igual en `shp/` y `kml/`) (imagen en `comprobaciones/comparaciones.png`); las dos mitades por separado, en `chs_diferencias_entre_versiones.geojson`.
 
 | Par (`chileno_segun` / `argentino_segun`) | Más al este el primero | Más al este el segundo | Total entre ambos |
 |---|---|---|---|

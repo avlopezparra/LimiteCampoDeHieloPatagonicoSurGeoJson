@@ -205,6 +205,16 @@ escribe(OUT / 'chs_diferencias_entre_versiones.geojson', dif)
 for a, b in itertools.combinations(CAD, 2):                           # las dos mitades de cada par no se pisan
     assert OESTE[a].difference(OESTE[b]).intersection(OESTE[b].difference(OESTE[a])).area < 1e-13
 RES['tramo_final_pegado_a_la_base'] = PEGA
+# ---------- comparaciones: el área completa entre dos líneas (las dos mitades del par juntas) ----------
+CHS = ['argentina', 'limite_1898', 'chile_1994_1998', 'poligonal_1991', 'acuerdo_1998_B_chilena', 'acuerdo_1998_B_argentina']       # líneas sin la Laguna del Desierto
+PARES = list(itertools.combinations(CHS, 2)) + [('argentina', k) for k in ('chile_pre1994', 'limite_1898_con_laguna', 'poligonal_1991_con_laguna')]
+COMPAR = []
+for a, b in PARES:
+    ab, ba = (unary_union([p for p in partes(OESTE[x].difference(OESTE[y])) if p.area > 1e-12]) for x, y in ((a, b), (b, a)))
+    COMPAR.append(dict(type='Feature', geometry=mapping(unary_union([ab, ba])), properties=dict(id=f'{a}__vs__{b}', linea_1=a, linea_2=b, nombre=f'Área entre «{DESC[a]}» y «{DESC[b]}»',
+                       incluye_laguna_del_desierto=b in PARES[-3][1] + PARES[-2][1] + PARES[-1][1] and b != 'argentina' and (b.endswith('laguna') or b == 'chile_pre1994'),
+                       km2=round(km2(ab) + km2(ba), 2), km2_chileno_segun_linea_1=round(km2(ab), 2), km2_chileno_segun_linea_2=round(km2(ba), 2))))
+escribe(OUT / 'chs_comparaciones.geojson', COMPAR); RES['comparaciones_km2'] = {f['properties']['id']: f['properties']['km2'] for f in COMPAR}
 RES['diferencias_km2'] = dict(lectura='fila = límite según el cual es chileno; columna = límite según el cual es argentino', matriz=MAT)
 json.dump(RES, open(COMP / 'resumen_versiones.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -224,6 +234,15 @@ for ax, (v, (g, pend)) in zip(axs, GEO.items()):
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1.54); ax.set_xticks([]); ax.set_yticks([])
 fig.suptitle('Versiones del límite: Magallanes (rosado), Aysén (naranjo), Santa Cruz (celeste), pendiente (gris). Cifras: km² respecto de la base', y=.995, fontsize=14)
 fig.tight_layout(rect=(0, 0, 1, .96)); fig.savefig(COMP / 'versiones.png', dpi=70)
+
+fig, axs = plt.subplots(3, 6, figsize=(30, 30)); y0 = -50.87
+for ax, f in zip(axs.flat, COMPAR):
+    pr = f['properties']; y1 = -48.85 if pr['incluye_laguna_del_desierto'] else -49.15
+    for p in partes(shape(f['geometry'])): ax.fill(*p.exterior.xy, color='#c33', zorder=1)
+    for k, c in ((pr['linea_1'], 'k'), (pr['linea_2'], 'b')): ax.plot(*zip(*CAD[k]), color=c, lw=1, zorder=2, label=k)
+    ax.set_title(f"{pr['linea_1']}\nvs {pr['linea_2']}\n{pr['km2']} km²", fontsize=13); ax.legend(fontsize=9, loc='lower left')
+    ax.set_xlim(x0, x1); ax.set_ylim(y0, -48.85); ax.set_aspect(1.54); ax.set_xticks([]); ax.set_yticks([])
+fig.tight_layout(); fig.savefig(COMP / 'comparaciones.png', dpi=50)
 
 print('Laguna del Desierto km2', RES['laguna_del_desierto_km2'], AJ)
 for v, r in RES['versiones'].items(): print(v, r['km2_respecto_base'], 'pend', r['pendiente_km2'], r['ganancias_chilenas_asignadas'], {k: f'{x:.1e}' for k, x in r['comprobaciones_grados2'].items()})

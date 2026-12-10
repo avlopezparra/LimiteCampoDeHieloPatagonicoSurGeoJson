@@ -132,7 +132,7 @@ Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen e
 
 ### Comparaciones entre pares de límites
 
-«Más al este el primero» es lo que el primer límite deja en Chile y el segundo en Argentina; «más al este el segundo», lo contrario. Todos los pares están en `chs_diferencias_entre_versiones.geojson`.
+«Más al este el primero» es lo que el primer límite deja en Chile y el segundo en Argentina; «más al este el segundo», lo contrario. El área total de cada par, como un solo polígono, está en `chs_comparaciones.geojson` (imagen en `comprobaciones/comparaciones.png`); las dos mitades por separado, en `chs_diferencias_entre_versiones.geojson`.
 
 | Par (`chileno_segun` / `argentino_segun`) | Más al este el primero | Más al este el segundo | Total entre ambos |
 |---|---|---|---|

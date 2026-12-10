@@ -379,6 +379,26 @@
    "km_de_frontera_base": 31.7
   }
  },
+ "comparaciones_km2": {
+  "argentina__vs__limite_1898": 2804.25,
+  "argentina__vs__chile_1994_1998": 2543.89,
+  "argentina__vs__poligonal_1991": 1073.32,
+  "argentina__vs__acuerdo_1998_B_chilena": 2041.4,
+  "argentina__vs__acuerdo_1998_B_argentina": 600.68,
+  "limite_1898__vs__chile_1994_1998": 478.94,
+  "limite_1898__vs__poligonal_1991": 1735.16,
+  "limite_1898__vs__acuerdo_1998_B_chilena": 776.69,
+  "limite_1898__vs__acuerdo_1998_B_argentina": 2216.68,
+  "chile_1994_1998__vs__poligonal_1991": 1490.7,
+  "chile_1994_1998__vs__acuerdo_1998_B_chilena": 518.36,
+  "chile_1994_1998__vs__acuerdo_1998_B_argentina": 1959.11,
+  "poligonal_1991__vs__acuerdo_1998_B_chilena": 1241.89,
+  "poligonal_1991__vs__acuerdo_1998_B_argentina": 892.88,
+  "acuerdo_1998_B_chilena__vs__acuerdo_1998_B_argentina": 1440.76,
+  "argentina__vs__chile_pre1994": 3026.41,
+  "argentina__vs__limite_1898_con_laguna": 3286.81,
+  "argentina__vs__poligonal_1991_con_laguna": 1555.89
+ },
  "diferencias_km2": {
   "lectura": "fila = límite según el cual es chileno; columna = límite según el cual es argentino",
   "matriz": {

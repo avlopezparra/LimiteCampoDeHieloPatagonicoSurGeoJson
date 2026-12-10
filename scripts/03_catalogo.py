@@ -15,6 +15,7 @@ QUE = {   # archivo -> (qué es, cuándo usarlo)
     'chs_zonas.geojson': ('Partición sin solapes de las zonas encerradas entre trazados.', 'Para pintar o medir zonas en disputa sin contar nada dos veces.'),
     'chs_zonas_agregadas.geojson': ('Zonas completas (se solapan entre sí): Sección B pendiente, zonas anteriores a 1998 y triángulo norte.', 'Para mostrar una zona de disputa entera.'),
     'chs_diferencias_entre_versiones.geojson': ('Para cada par ordenado de límites, lo que es chileno según uno y argentino según el otro.', 'Para pintar o medir la diferencia entre dos límites cualesquiera: filtrar por `chileno_segun` y `argentino_segun`.'),
+    'chs_comparaciones.geojson': ('El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par (por ejemplo, pretensión argentina y límite de 1898). Tres pares incluyen además la Laguna del Desierto.', 'Para pintar o medir «línea A contra línea B» de una vez; `km2` es el total y los otros dos campos dicen cuánto queda a cada lado.'),
     'laguna_del_desierto.geojson': ('Zona en disputa de la Laguna del Desierto (resuelta por el laudo de 1994) y las líneas del KML.', 'Para mostrar esa disputa por separado.'),
     'chs_rectangulo_acuerdo_1998.geojson': ('Rectángulo de la Sección B pendiente tal como lo define el Acuerdo de 1998 (polígono del KML).', 'Solo como referencia del texto del Acuerdo.'),
     'chs_hitos_1898.geojson': ('Hitos de 1898 (puntos del KML).', 'Para rotular el límite histórico.'),

@@ -67,14 +67,17 @@ escribe(OUT / 'laguna_del_desierto.geojson',
 # ---------- cadenas: cada límite como una sola línea desde un vértice de la frontera de la base hasta el Daudet ----------
 ch_chile = une(tramo(T['chile_pre1998_secB'], CUMBRE, C), tramo(T['chile_pre1998_secA'], C, DA))
 a98A = tramo(T['acuerdo1998_secA'], S, DA)
+# La frontera de la base llega a la esquina del Fitz Roy por una diagonal que no pasa por la cumbre (queda a unos 390 m). A pedido del autor,
+# cada límite sale del vértice anterior de la base (VFR) en línea recta a la cumbre y de ahí sigue el tramo de 1998.
+VFR = FN[-3]; K6V = lambda x: [VFR] + tramo(K6, CUMBRE, x)
 CAD = {
-    'limite_1898': une(tramo(K6, ESQ, J), tramo(t98, J, DA)),
+    'limite_1898': une(K6V(J), tramo(t98, J, DA)),
     'chile_pre1994': une(ch_ldd[::-1], ch_chile),
-    'chile_1994_1998': une(tramo(K6, ESQ, CUMBRE), ch_chile),
-    'argentina': une(tramo(K6, ESQ, P), tramo(T['argentina_pre1998_secB'], P, S), tramo(T['argentina_pre1998_secA'], S, DA)),
-    'poligonal_1991': une(tramo(K6, ESQ, P), tramo(T['poligonal_1991'], P, DA)),
-    'acuerdo_1998_B_chilena': une(tramo(K6, ESQ, N), tramo(T['chile_post1998'], N, S), a98A),
-    'acuerdo_1998_B_argentina': une(tramo(K6, ESQ, N), tramo(T['argentina_post1998'], N, S), a98A),
+    'chile_1994_1998': une(K6V(CUMBRE), ch_chile),
+    'argentina': une(K6V(P), tramo(T['argentina_pre1998_secB'], P, S), tramo(T['argentina_pre1998_secA'], S, DA)),
+    'poligonal_1991': une(K6V(P), tramo(T['poligonal_1991'], P, DA)),
+    'acuerdo_1998_B_chilena': une(K6V(N), tramo(T['chile_post1998'], N, S), a98A),
+    'acuerdo_1998_B_argentina': une(K6V(N), tramo(T['argentina_post1998'], N, S), a98A),
 }
 DESC = {
     'limite_1898': 'Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)',

@@ -233,7 +233,7 @@ for ax, (v, (g, pend)) in zip(axs, GEO.items()):
     ax.set_title(v + '\n' + '\n'.join(f'{CORTO[n]}: {x:+.1f} km²' for n, x in d.items()) + (f"\npendiente: {RES['versiones'][v]['pendiente_km2']} km²" if pend.area > 1e-12 else ''), fontsize=11)
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1.54); ax.set_xticks([]); ax.set_yticks([])
 fig.suptitle('Versiones del límite: Magallanes (rosado), Aysén (naranjo), Santa Cruz (celeste), pendiente (gris). Cifras: km² respecto de la base', y=.995, fontsize=14)
-fig.tight_layout(rect=(0, 0, 1, .96)); fig.savefig(COMP / 'versiones.png', dpi=70)
+fig.tight_layout(rect=(0, 0, 1, .93)); fig.savefig(COMP / 'versiones.png', dpi=70)
 
 fig, axs = plt.subplots(3, 6, figsize=(30, 30)); y0 = -50.87
 for ax, f in zip(axs.flat, COMPAR):

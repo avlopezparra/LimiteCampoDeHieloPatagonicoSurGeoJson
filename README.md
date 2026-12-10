@@ -22,6 +22,24 @@ Las carpetas `shp/` y `kml/` traen los mismos datos que `geojson/`, archivo por 
 
 Orden de ejecución: `01_trazados_y_zonas.py`, `02_versiones.py`, `03_catalogo.py`, `04_shp_y_kml.py` (este último necesita `pyshp`).
 
+## Vista rápida
+
+Las once versiones del límite (`geojson/versiones/`): Magallanes en rosado, Aysén en naranjo, Santa Cruz en celeste y las zonas pendientes o en disputa en gris.
+
+![Versiones del límite](comprobaciones/versiones.png)
+
+Trazados de los KML y zonas encerradas entre ellos (`chs_trazados`, `chs_zonas`):
+
+![Trazados y zonas](comprobaciones/trazados_y_zonas.png)
+
+Área entre cada par de líneas (`chs_comparaciones`):
+
+![Comparaciones entre pares de líneas](comprobaciones/comparaciones.png)
+
+Detalle del límite al norte del Fitz Roy, con la frontera de la base en rojo punteado:
+
+![Detalle del Fitz Roy](comprobaciones/zoom_fitz_roy.png)
+
 ## Fuentes
 
 | Archivo | Contenido |

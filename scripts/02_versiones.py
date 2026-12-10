@@ -164,7 +164,8 @@ json.dump(RES, open(COMP / 'resumen_versiones.json', 'w', encoding='utf-8'), ens
 
 # ---------- imagen ----------
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-fig, axs = plt.subplots(1, 6, figsize=(30, 13)); x0, x1, y0, y1 = -73.75, -72.6, -50.87, -48.85
+fig, axs = plt.subplots(1, 6, figsize=(30, 14)); x0, x1, y0, y1 = -73.75, -72.6, -50.87, -48.85
+CORTO = {'Chile': 'Chile', 'Argentina': 'Argentina', NOMBRE['CL-MA']: 'Magallanes', NOMBRE['CL-AI']: 'Aysén', NOMBRE['AR-Z']: 'Santa Cruz'}
 COL = {'CL-MA': '#e9a3a3', 'CL-AI': '#f3cfa0', 'AR-Z': '#a9c3e8'}
 for ax, (v, (g, pend)) in zip(axs, GEO.items()):
     for k, c in COL.items():
@@ -175,10 +176,10 @@ for ax, (v, (g, pend)) in zip(axs, GEO.items()):
     for k in ('CHL', 'ARG', 'SPI'):
         for p in partes(BASE[k].intersection(box(x0, y0, x1, y1))): ax.plot(*p.exterior.xy, color='w', lw=.6, ls=':', zorder=2)
     d = RES['versiones'][v]['km2_respecto_base']
-    ax.set_title(v + '\n' + '\n'.join(f'{n}: {x:+.1f} km²' for n, x in d.items()) + (f"\npendiente: {RES['versiones'][v]['pendiente_km2']} km²" if pend.area > 1e-12 else ''), fontsize=8)
+    ax.set_title(v + '\n' + '\n'.join(f'{CORTO[n]}: {x:+.1f} km²' for n, x in d.items()) + (f"\npendiente: {RES['versiones'][v]['pendiente_km2']} km²" if pend.area > 1e-12 else ''), fontsize=11)
     ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1.54); ax.set_xticks([]); ax.set_yticks([])
-fig.suptitle('Versiones del límite: Magallanes (rosado), Aysén (naranjo), Santa Cruz (celeste), pendiente (gris); base NE en blanco punteado. Cifras: km² respecto de la base')
-fig.tight_layout(); fig.savefig(COMP / 'versiones.png', dpi=70)
+fig.suptitle('Versiones del límite: Magallanes (rosado), Aysén (naranjo), Santa Cruz (celeste), pendiente (gris); base NE en blanco punteado. Cifras: km² respecto de la base', y=.995, fontsize=14)
+fig.tight_layout(rect=(0, 0, 1, .96)); fig.savefig(COMP / 'versiones.png', dpi=70)
 
 print('Laguna del Desierto km2', RES['laguna_del_desierto_km2'], AJ)
 for v, r in RES['versiones'].items(): print(v, r['km2_respecto_base'], 'pend', r['pendiente_km2'], r['ganancias_chilenas_asignadas'], {k: f'{x:.1e}' for k, x in r['comprobaciones_grados2'].items()})

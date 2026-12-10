@@ -45,6 +45,8 @@ La base **no es Natural Earth 6**. Es Natural Earth 10m v5.1.0 con la frontera C
 | Versión (`versiones/`) | Mapa de Commons | Trazados usados |
 |---|---|---|
 | `acuerdo_1998` | «…según el Acuerdo de 1998 (en uso en la cartografía oficial chilena actual)», «Southern Patagonian Ice Field border.svg», «Límites Campo de Hielo Patagónico Sur.svg» | Tramo Fitz Roy y Sección A de 1998; Sección B pendiente entre ambas pretensiones |
+| `acuerdo_1998_seccion_B_chilena` | sin mapa propio | Como `acuerdo_1998`, con la Sección B pendiente entera para Chile (pretensión chilena posterior a 1998) |
+| `acuerdo_1998_seccion_B_argentina` | sin mapa propio | Como `acuerdo_1998`, con la Sección B pendiente entera para Argentina (pretensión argentina posterior a 1998) |
 | `cartografia_argentina` | «…según la cartografía oficial argentina» | Pretensión argentina anterior a 1998, secciones A y B |
 | `cartografia_chilena_1994_1998` | «…según la cartografía oficial chilena 1994-1998», «…antes de 1998» | Pretensión chilena anterior a 1998 |
 | `cartografia_chilena_anterior_1994` | «…según la cartografía oficial chilena anterior a 1994», «…antes de 1994», «Southern Patagonian Ice Field dispute before 1994.svg» | La anterior más la pretensión chilena en la Laguna del Desierto |
@@ -96,6 +98,8 @@ En la base, el polígono indeterminado de Natural Earth (1455,39 km²) no es de 
 | Versión | Chile | Argentina | Magallanes | Aysén | Santa Cruz | Pendiente |
 |---|---|---|---|---|---|---|
 | `acuerdo_1998` | +2,58 | +12,07 | +4,05 | −1,47 | +12,07 | 1440,75 |
+| `acuerdo_1998_seccion_B_chilena` | +1443,32 | +12,07 | +1444,80 | −1,47 | +12,07 | |
+| `acuerdo_1998_seccion_B_argentina` | +2,58 | +1452,82 | +4,05 | −1,47 | +1452,82 | |
 | `cartografia_argentina` | −585,93 | +2041,32 | −584,46 | −1,47 | +2041,32 | |
 | `cartografia_chilena_1994_1998` | +1957,75 | −502,36 | +1959,22 | −1,47 | −502,36 | |
 | `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1977,43 | +462,83 | −984,87 | |

@@ -123,6 +123,8 @@ def local(*cads):
     return caras(BORDES + [LineString(CAD[c]) for c in cads])
 VERS = {   # versión -> (cadena que limita a Chile, cadena que limita a Argentina, mapa de Commons)
     'acuerdo_1998': ('acuerdo_1998_B_argentina', 'acuerdo_1998_B_chilena', 'Límite … según el Acuerdo de 1998 (en uso en la cartografía oficial chilena actual).svg; Southern Patagonian Ice Field border.svg'),
+    'acuerdo_1998_seccion_B_chilena': ('acuerdo_1998_B_chilena', 'acuerdo_1998_B_chilena', 'sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Chile (pretensión chilena posterior a 1998)'),
+    'acuerdo_1998_seccion_B_argentina': ('acuerdo_1998_B_argentina', 'acuerdo_1998_B_argentina', 'sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Argentina (pretensión argentina posterior a 1998)'),
     'cartografia_argentina': ('argentina', 'argentina', 'Límite … según la cartografía oficial argentina.svg'),
     'cartografia_chilena_1994_1998': ('chile_1994_1998', 'chile_1994_1998', 'Límite … según la cartografía oficial chilena 1994-1998.svg'),
     'cartografia_chilena_anterior_1994': ('chile_pre1994', 'chile_pre1994', 'Límite … según la cartografía oficial chilena anterior a 1994.svg'),
@@ -200,7 +202,7 @@ json.dump(RES, open(COMP / 'resumen_versiones.json', 'w', encoding='utf-8'), ens
 
 # ---------- imagen ----------
 import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
-fig, axs = plt.subplots(1, 6, figsize=(30, 14)); x0, x1, y0, y1 = -73.75, -72.6, -50.87, -48.85
+fig, axs = plt.subplots(1, len(VERS), figsize=(5 * len(VERS), 14)); x0, x1, y0, y1 = -73.75, -72.6, -50.87, -48.85
 CORTO = {'Chile': 'Chile', 'Argentina': 'Argentina', NOMBRE['CL-MA']: 'Magallanes', NOMBRE['CL-AI']: 'Aysén', NOMBRE['AR-Z']: 'Santa Cruz'}
 COL = {'CL-MA': '#e9a3a3', 'CL-AI': '#f3cfa0', 'AR-Z': '#a9c3e8'}
 for ax, (v, (g, pend)) in zip(axs, GEO.items()):

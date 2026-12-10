@@ -51,6 +51,54 @@
     "regiones_vs_paises": 1.3877787807814457e-17
    }
   },
+  "acuerdo_1998_seccion_B_chilena": {
+   "mapa_commons": "sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Chile (pretensión chilena posterior a 1998)",
+   "limite_chile": "acuerdo_1998_B_chilena",
+   "limite_argentina": "acuerdo_1998_B_chilena",
+   "km2_respecto_base": {
+    "Chile": 1443.32,
+    "Argentina": 12.07,
+    "Provincia de Santa Cruz": 12.07,
+    "Región de Magallanes y de la Antártica Chilena": 1444.8,
+    "Región de Aysén": -1.47
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 1460.31,
+    "CL-AI": 4.78
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 2.3692965821617225e-18,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -7.876988991245498e-11,
+    "paises_cobertura": 1.586837052696303e-10,
+    "regiones_vs_paises": 6.938893903907228e-18
+   }
+  },
+  "acuerdo_1998_seccion_B_argentina": {
+   "mapa_commons": "sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Argentina (pretensión argentina posterior a 1998)",
+   "limite_chile": "acuerdo_1998_B_argentina",
+   "limite_argentina": "acuerdo_1998_B_argentina",
+   "km2_respecto_base": {
+    "Chile": 2.58,
+    "Argentina": 1452.82,
+    "Provincia de Santa Cruz": 1452.82,
+    "Región de Magallanes y de la Antártica Chilena": 4.05,
+    "Región de Aysén": -1.47
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 23.73,
+    "CL-AI": 4.78
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 2.7721830593839236e-16,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -4.530290875083286e-11,
+    "paises_cobertura": 1.5868369805209564e-10,
+    "regiones_vs_paises": 3.037153861740194e-14
+   }
+  },
   "cartografia_argentina": {
    "mapa_commons": "Límite … según la cartografía oficial argentina.svg",
    "limite_chile": "argentina",

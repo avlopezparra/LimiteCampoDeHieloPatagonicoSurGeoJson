@@ -1,0 +1,52 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2" xmlns:gx="http://www.google.com/kml/ext/2.2" xmlns:kml="http://www.opengis.net/kml/2.2" xmlns:atom="http://www.w3.org/2005/Atom">
+<Document>
+	<name>Línea entre cordón Mariano Moreno y cordón Torre post 1998.kml</name>
+	<StyleMap id="m_ylw-pushpin1">
+		<Pair>
+			<key>normal</key>
+			<styleUrl>#s_ylw-pushpin00</styleUrl>
+		</Pair>
+		<Pair>
+			<key>highlight</key>
+			<styleUrl>#s_ylw-pushpin_hl08</styleUrl>
+		</Pair>
+	</StyleMap>
+	<Style id="s_ylw-pushpin00">
+		<IconStyle>
+			<scale>1.1</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff7fff00</color>
+		</LineStyle>
+	</Style>
+	<Style id="s_ylw-pushpin_hl08">
+		<IconStyle>
+			<scale>1.3</scale>
+			<Icon>
+				<href>http://maps.google.com/mapfiles/kml/pushpin/ylw-pushpin.png</href>
+			</Icon>
+			<hotSpot x="20" y="2" xunits="pixels" yunits="pixels"/>
+		</IconStyle>
+		<LineStyle>
+			<color>ff7fff00</color>
+		</LineStyle>
+	</Style>
+	<Placemark>
+		<name>Línea entre cordón Mariano Moreno y cordón Torre post 1998</name>
+		<open>1</open>
+		<styleUrl>#m_ylw-pushpin1</styleUrl>
+		<LineString>
+			<tessellate>1</tessellate>
+			<coordinates>
+				-73.41693899836822,-49.32066419373634,0 -73.41212429411627,-49.31776205838197,0 -73.39434602064925,-49.3161796680866,0 -73.37549526680155,-49.30651347424408,0 -73.36401448111164,-49.29758217866737,0 -73.35549447374598,-49.29679960476806,0 -73.3492741940349,-49.29781680937827,0 -73.34470866247041,-49.29761051077966,0 -73.33958405790335,-49.29469448063588,0 -73.33653431439022,-49.29271375271847,0 -73.33500473685595,-49.29223544954299,0 -73.33390196589538,-49.29222124740738,0 -73.33089662354109,-49.29190304539679,0 -73.32852262943192,-49.29142406608348,0 -73.32685667471048,-49.29045609668828,0 -73.32452628690257,-49.2898559484148,0 -73.32121105149938,-49.28879716073476,0 -73.08661661749687,-49.28380941508575,0 
+			</coordinates>
+		</LineString>
+		<atom:link rel="app" href="https://www.google.com/earth/about/versions/#earth-pro" title="Google Earth Pro 7.3.7.1327"></atom:link>
+	</Placemark>
+</Document>
+</kml>

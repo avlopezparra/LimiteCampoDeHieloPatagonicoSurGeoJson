@@ -1,0 +1,449 @@
+{
+ "nodos_base": {
+  "norte": [
+   -73.097509,
+   -49.283931
+  ],
+  "sur": [
+   -73.450125,
+   -49.789447
+  ],
+  "esquina_fitz_roy": [
+   -73.039999,
+   -49.276944
+  ],
+  "daudet": [
+   -73.09493699999996,
+   -50.77291599999995
+  ]
+ },
+ "ajustes": [
+  {
+   "trazado": "chile_post1998",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.0960096232365,
+    -49.28388731666841
+   ],
+   "a": [
+    -73.097509,
+    -49.283931
+   ],
+   "metros": 109.2,
+   "motivo": "nodo norte de la base (fin del tramo Fitz Roy del Acuerdo de 1998)"
+  },
+  {
+   "trazado": "argentina_post1998",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.09600363112617,
+    -49.28403939997111
+   ],
+   "a": [
+    -73.097509,
+    -49.283931
+   ],
+   "metros": 110.2,
+   "motivo": "nodo norte de la base (fin del tramo Fitz Roy del Acuerdo de 1998)"
+  },
+  {
+   "trazado": "argentina_post1998",
+   "parte": 0,
+   "vertice": "inicio",
+   "de": [
+    -73.450477,
+    -49.79057
+   ],
+   "a": [
+    -73.450125,
+    -49.789447
+   ],
+   "metros": 127.5,
+   "motivo": "nodo sur de la base (inicio de la Sección A del Acuerdo de 1998)"
+  },
+  {
+   "trazado": "chile_post1998",
+   "parte": 1,
+   "vertice": "fin",
+   "de": [
+    -73.44940050727551,
+    -49.79120870019565
+   ],
+   "a": [
+    -73.450125,
+    -49.789447
+   ],
+   "metros": 202.8,
+   "motivo": "nodo sur de la base"
+  },
+  {
+   "trazado": "argentina_pre1998_secA",
+   "parte": 0,
+   "vertice": "inicio",
+   "de": [
+    -73.450409,
+    -49.790558
+   ],
+   "a": [
+    -73.450125,
+    -49.789447
+   ],
+   "metros": 125.3,
+   "motivo": "nodo sur de la base"
+  },
+  {
+   "trazado": "argentina_pre1998_secB",
+   "parte": 0,
+   "vertice": "inicio",
+   "de": [
+    -73.450477,
+    -49.79057
+   ],
+   "a": [
+    -73.450125,
+    -49.789447
+   ],
+   "metros": 127.5,
+   "motivo": "nodo sur de la base"
+  },
+  {
+   "trazado": "traza_hitos_1898",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.09597643432572,
+    -50.77276905512647
+   ],
+   "a": [
+    -73.09493699999996,
+    -50.77291599999995
+   ],
+   "metros": 75.1,
+   "motivo": "vértice del cerro Daudet en la frontera de la base"
+  },
+  {
+   "trazado": "chile_pre1998_secA",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.101677,
+    -50.775534
+   ],
+   "a": [
+    -73.09493699999996,
+    -50.77291599999995
+   ],
+   "metros": 557.5,
+   "motivo": "vértice del cerro Daudet en la frontera de la base"
+  },
+  {
+   "trazado": "argentina_pre1998_secA",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.096404,
+    -50.774959
+   ],
+   "a": [
+    -73.09493699999996,
+    -50.77291599999995
+   ],
+   "metros": 249.7,
+   "motivo": "vértice del cerro Daudet en la frontera de la base"
+  },
+  {
+   "trazado": "acuerdo1998_secA",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.102575,
+    -50.774872
+   ],
+   "a": [
+    -73.09493699999996,
+    -50.77291599999995
+   ],
+   "metros": 581.1,
+   "motivo": "vértice del cerro Daudet en la frontera de la base"
+  },
+  {
+   "trazado": "poligonal_1991",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.09812,
+    -50.775674
+   ],
+   "a": [
+    -73.09493699999996,
+    -50.77291599999995
+   ],
+   "metros": 380.2,
+   "motivo": "vértice del cerro Daudet en la frontera de la base"
+  },
+  {
+   "trazado": "acuerdo1998_secB_fitzroy",
+   "parte": 0,
+   "vertice": 10,
+   "de": [
+    -73.039981,
+    -49.276917
+   ],
+   "a": [
+    -73.039999,
+    -49.276944
+   ],
+   "metros": 3.3,
+   "motivo": "vértice de la base junto al Fitz Roy (esquina del tramo de 1998)"
+  },
+  {
+   "trazado": "traza_hitos_1898",
+   "parte": 0,
+   "vertice": "inicio",
+   "de": [
+    -73.03529414831296,
+    -49.42251332811831
+   ],
+   "a": [
+    -73.035298,
+    -49.422515
+   ],
+   "metros": 0.3,
+   "motivo": "empalme con la pretensión chilena en el Huemul"
+  },
+  {
+   "trazado": "traza_hitos_1898",
+   "parte": 1,
+   "vertice": "fin",
+   "de": [
+    -73.09622902157957,
+    -49.28664716766104
+   ],
+   "a": [
+    -73.096235,
+    -49.286648
+   ],
+   "metros": 0.4,
+   "motivo": "empalme entre partes de la traza de 1898"
+  },
+  {
+   "trazado": "chile_pre1998_secB",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.043264,
+    -49.27148
+   ],
+   "a": [
+    -73.043212,
+    -49.271266
+   ],
+   "metros": 24.1,
+   "motivo": "empalme con el inicio del tramo de 1998 en el Fitz Roy"
+  },
+  {
+   "trazado": "chile_pre1998_secA",
+   "parte": 1,
+   "vertice": "fin",
+   "de": [
+    -73.427636,
+    -49.796982
+   ],
+   "a": [
+    -73.42763806803357,
+    -49.79699631002671
+   ],
+   "metros": 1.6,
+   "motivo": "empalme entre secciones A y B de la pretensión chilena"
+  },
+  {
+   "trazado": "chile_pre1998_secA",
+   "parte": 1,
+   "vertice": "inicio",
+   "de": [
+    -73.471456,
+    -50.092087
+   ],
+   "a": [
+    -73.471379,
+    -50.09212099999999
+   ],
+   "metros": 6.7,
+   "motivo": "empalme entre partes de la Sección A chilena"
+  },
+  {
+   "trazado": "chile_pre1998_secB",
+   "parte": 1,
+   "vertice": "nuevo al inicio",
+   "de": [
+    -73.035045,
+    -49.422631
+   ],
+   "a": [
+    -73.035298,
+    -49.422515
+   ],
+   "metros": 22.4,
+   "motivo": "segmento de unión agregado entre las dos partes de la pretensión chilena en el Huemul"
+  },
+  {
+   "trazado": "chile_post1998",
+   "parte": 1,
+   "vertice": "nuevo al inicio",
+   "de": [
+    -73.035045,
+    -49.422631
+   ],
+   "a": [
+    -73.035298,
+    -49.422515
+   ],
+   "metros": 22.4,
+   "motivo": "segmento de unión agregado entre las dos partes de la pretensión chilena en el Huemul"
+  },
+  {
+   "trazado": "acuerdo1998_secB_fitzroy",
+   "parte": 0,
+   "vertice": "nuevo entre 4 y 5",
+   "de": [
+    -73.04198339918193,
+    -49.274191087629625
+   ],
+   "a": [
+    -73.0419819,
+    -49.2741906
+   ],
+   "metros": 0.1,
+   "motivo": "vértice compartido con el fin de la pretensión argentina pre-1998 y la poligonal de 1991"
+  },
+  {
+   "trazado": "traza_hitos_1898",
+   "parte": 1,
+   "vertice": "nuevo entre 4 y 5",
+   "de": [
+    -73.04198339918193,
+    -49.274191087629625
+   ],
+   "a": [
+    -73.0419819,
+    -49.2741906
+   ],
+   "metros": 0.1,
+   "motivo": "vértice compartido con el fin de la pretensión argentina pre-1998 y la poligonal de 1991"
+  },
+  {
+   "trazado": "linea_moreno_torre_post1998",
+   "parte": 0,
+   "vertice": "inicio",
+   "de": [
+    -73.41693899836822,
+    -49.32066419373634
+   ],
+   "a": [
+    -73.416359,
+    -49.322403
+   ],
+   "metros": 197.9,
+   "motivo": "vértice más cercano de la pretensión argentina"
+  },
+  {
+   "trazado": "linea_moreno_torre_post1998",
+   "parte": 0,
+   "vertice": "fin",
+   "de": [
+    -73.08661661749687,
+    -49.28380941508575
+   ],
+   "a": [
+    -73.086701,
+    -49.28386099999999
+   ],
+   "metros": 8.4,
+   "motivo": "vértice más cercano del tramo de 1998"
+  }
+ ],
+ "residuos": {
+  "zona_B_post1998": {
+   "astillas": 0,
+   "km2": 0
+  },
+  "excedente_argentino_pre1998": {
+   "astillas": 0,
+   "km2": 0
+  },
+  "zona_pre1998_secB": {
+   "astillas": 2,
+   "km2": 1.157
+  },
+  "zona_pre1998_secA": {
+   "astillas": 2,
+   "km2": 0.039
+  },
+  "trazados_que_se_cruzan_a_si_mismos": [
+   "acuerdo1998_secA"
+  ],
+  "zona_B_norte": {
+   "piezas": 1,
+   "largo_linea_dentro_km": 24.68,
+   "largo_linea_fuera_km": 0.78
+  }
+ },
+ "calce_base": {
+  "base_menos_nuevo_km2": 0,
+  "nuevo_menos_base_km2": 0.0,
+  "solape_CHL_ARG_grados2": 1.0122685764057209e-10,
+  "solape_CHL_B": 1.4583035795989622e-16,
+  "solape_ARG_B": 1.5448365271685296e-16,
+  "zona_base_SPI_km2": 1455.39,
+  "zona_B_km2": 1430.14,
+  "excedente_1998_sobre_ARG_de_la_base_km2": 0.333,
+  "secA_oeste_sobre_ARG_de_la_base_km2": 14.2,
+  "secA_este_sobre_CHL_de_la_base_km2": 14.94,
+  "pasa_a_CHL_km2": 11.98,
+  "pasa_a_ARG_km2": 13.27,
+  "solape_CHL_ARG_que_ya_traia_la_base": 1.0122685764057209e-10
+ },
+ "areas": {
+  "zona_B_sur": {
+   "km2": 1412.3
+  },
+  "zona_B_norte_linea_moreno_torre": {
+   "km2": 17.84
+  },
+  "excedente_argentino_pre1998": {
+   "km2": 151.5,
+   "km2_imagen": 160,
+   "diferencia_km2": -8.5,
+   "diferencia_pct": -5.3
+  },
+  "secA_pre1998_al_oeste_de_1998": {
+   "km2": 456.03,
+   "km2_imagen": 456,
+   "diferencia_km2": 0.03,
+   "diferencia_pct": 0.0
+  },
+  "secA_pre1998_al_este_de_1998": {
+   "km2": 496.11
+  },
+  "zona_B_post1998": {
+   "km2": 1430.14,
+   "km2_imagen": 1501,
+   "diferencia_km2": -70.86,
+   "diferencia_pct": -4.7
+  },
+  "zona_pre1998_secB": {
+   "km2": 1595.84
+  },
+  "zona_pre1998_secA": {
+   "km2": 952.14
+  },
+  "triangulo_norte_combinado": {
+   "km2": 169.34,
+   "km2_imagen": 160,
+   "diferencia_km2": 9.34,
+   "diferencia_pct": 5.8
+  }
+ }
+}

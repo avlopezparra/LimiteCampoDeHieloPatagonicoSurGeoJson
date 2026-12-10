@@ -1,0 +1,241 @@
+{
+ "ajustes_laguna_del_desierto": [
+  {
+   "trazado": "Laguna del Desierto: Límite reclamado por Chile",
+   "vertice": "sur",
+   "metros": 13.1,
+   "motivo": "cumbre del Fitz Roy del tramo de 1998"
+  },
+  {
+   "trazado": "Laguna del Desierto: Límite reclamado por Chile",
+   "vertice": "norte",
+   "metros": 127.8,
+   "motivo": "vértice de la frontera de la base más cercano"
+  },
+  {
+   "trazado": "Laguna del Desierto: Límite reclamado por Argentina",
+   "vertice": "sur",
+   "metros": 2.4,
+   "motivo": "cumbre del Fitz Roy del tramo de 1998"
+  },
+  {
+   "trazado": "Laguna del Desierto: Límite reclamado por Argentina",
+   "vertice": "norte",
+   "metros": 170.9,
+   "motivo": "vértice de la frontera de la base más cercano"
+  }
+ ],
+ "laguna_del_desierto_km2": 482.57,
+ "versiones": {
+  "acuerdo_1998": {
+   "mapa_commons": "Límite … según el Acuerdo de 1998 (en uso en la cartografía oficial chilena actual).svg; Southern Patagonian Ice Field border.svg",
+   "limite_chile": "acuerdo_1998_B_argentina",
+   "limite_argentina": "acuerdo_1998_B_chilena",
+   "km2_respecto_base": {
+    "Chile": 16.29,
+    "Argentina": 8.96,
+    "Provincia de Santa Cruz": 8.96,
+    "Región de Magallanes y de la Antártica Chilena": 16.29,
+    "Región de Aysén": 0.0
+   },
+   "pendiente_km2": 1430.14,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 35.4,
+    "CL-AI": 0
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 4.7949850652109055e-20,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -3.95909938926788e-11,
+    "paises_cobertura": 1.5868372119225325e-10,
+    "regiones_vs_paises": 1.4281810460620987e-17
+   }
+  },
+  "cartografia_argentina": {
+   "mapa_commons": "Límite … según la cartografía oficial argentina.svg",
+   "limite_chile": "argentina",
+   "limite_argentina": "argentina",
+   "km2_respecto_base": {
+    "Chile": -587.34,
+    "Argentina": 2042.73,
+    "Provincia de Santa Cruz": 2042.73,
+    "Región de Magallanes y de la Antártica Chilena": -587.34,
+    "Región de Aysén": 0.0
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 15.78,
+    "CL-AI": 0
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 6.03106049070835e-17,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -3.163187713371115e-11,
+    "paises_cobertura": 1.5868515733671988e-10,
+    "regiones_vs_paises": 0.0
+   }
+  },
+  "cartografia_chilena_1994_1998": {
+   "mapa_commons": "Límite … según la cartografía oficial chilena 1994-1998.svg",
+   "limite_chile": "chile_1994_1998",
+   "limite_argentina": "chile_1994_1998",
+   "km2_respecto_base": {
+    "Chile": 1960.72,
+    "Argentina": -505.34,
+    "Provincia de Santa Cruz": -505.34,
+    "Región de Magallanes y de la Antártica Chilena": 1960.72,
+    "Región de Aysén": 0.0
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 1963.3,
+    "CL-AI": 0
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 0.0,
+    "solape_pendiente": 0.0,
+    "solape_regiones": 8.85102652817104e-18,
+    "paises_cobertura": 1.5868360008481256e-10,
+    "regiones_vs_paises": 0.0
+   }
+  },
+  "cartografia_chilena_anterior_1994": {
+   "mapa_commons": "Límite … según la cartografía oficial chilena anterior a 1994.svg",
+   "limite_chile": "chile_pre1994",
+   "limite_argentina": "chile_pre1994",
+   "km2_respecto_base": {
+    "Chile": 2440.26,
+    "Argentina": -984.87,
+    "Provincia de Santa Cruz": -984.87,
+    "Región de Magallanes y de la Antártica Chilena": 1960.59,
+    "Región de Aysén": 479.66
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 1963.17,
+    "CL-AI": 479.66
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 3.050673862831088e-17,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -4.516972175524185e-11,
+    "paises_cobertura": 1.5868360008481256e-10,
+    "regiones_vs_paises": 0.0
+   }
+  },
+  "poligonal_1991": {
+   "mapa_commons": "Límite … según la propuesta poligonal de 1991.svg",
+   "limite_chile": "poligonal_1991",
+   "limite_argentina": "poligonal_1991",
+   "km2_respecto_base": {
+    "Chile": 481.68,
+    "Argentina": 973.83,
+    "Provincia de Santa Cruz": 973.83,
+    "Región de Magallanes y de la Antártica Chilena": 481.68,
+    "Región de Aysén": 0.0
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 691.75,
+    "CL-AI": 0
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 5.721144120751149e-17,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -6.650100297202482e-13,
+    "paises_cobertura": 1.5868597599504048e-10,
+    "regiones_vs_paises": 1.5677059650444085e-16
+   }
+  },
+  "limite_1898": {
+   "mapa_commons": "Límite histórico … de 1898 en base a los hitos acordados descritos por el perito Moreno en sus memorias.svg",
+   "limite_chile": "limite_1898",
+   "limite_argentina": "limite_1898",
+   "km2_respecto_base": {
+    "Chile": 2220.62,
+    "Argentina": -765.24,
+    "Provincia de Santa Cruz": -765.24,
+    "Región de Magallanes y de la Antártica Chilena": 2220.62,
+    "Región de Aysén": 0.0
+   },
+   "pendiente_km2": 0.0,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 2221.55,
+    "CL-AI": 0
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 3.987311219733559e-18,
+    "solape_pendiente": 0.0,
+    "solape_regiones": 4.455333745553516e-18,
+    "paises_cobertura": 1.5868367554979885e-10,
+    "regiones_vs_paises": 0.0
+   }
+  }
+ },
+ "criterio_regiones": "Lo que gana Chile fuera de sus regiones de la base se asigna entero a la región chilena con la que más contacto tiene; el límite Aysén-Magallanes de la base no se prolonga.",
+ "base": {
+  "indeterminado_NE_km2": 1455.39,
+  "nota": "En la base, el polígono indeterminado no pertenece a ningún país ni región; por eso las versiones sin zona pendiente suman más que la base."
+ },
+ "diferencias_km2": {
+  "lectura": "fila = límite según el cual es chileno; columna = límite según el cual es argentino",
+  "matriz": {
+   "limite_1898": {
+    "chile_pre1994": 369.42,
+    "chile_1994_1998": 369.42,
+    "argentina": 2808.23,
+    "poligonal_1991": 1739.21,
+    "acuerdo_1998_B_chilena": 775.28,
+    "acuerdo_1998_B_argentina": 2205.03
+   },
+   "chile_pre1994": {
+    "limite_1898": 589.05,
+    "chile_1994_1998": 479.66,
+    "argentina": 3027.67,
+    "poligonal_1991": 1966.61,
+    "acuerdo_1998_B_chilena": 995.35,
+    "acuerdo_1998_B_argentina": 2425.49
+   },
+   "chile_1994_1998": {
+    "limite_1898": 109.51,
+    "chile_pre1994": 0.13,
+    "argentina": 2548.1,
+    "poligonal_1991": 1487.04,
+    "acuerdo_1998_B_chilena": 515.81,
+    "acuerdo_1998_B_argentina": 1945.95
+   },
+   "argentina": {
+    "limite_1898": 0.27,
+    "chile_pre1994": 0.08,
+    "chile_1994_1998": 0.04,
+    "poligonal_1991": 3.26,
+    "acuerdo_1998_B_chilena": 6.1,
+    "acuerdo_1998_B_argentina": 6.1
+   },
+   "poligonal_1991": {
+    "limite_1898": 0.07,
+    "chile_pre1994": 7.82,
+    "chile_1994_1998": 7.78,
+    "argentina": 1071.94,
+    "acuerdo_1998_B_chilena": 140.6,
+    "acuerdo_1998_B_argentina": 683.16
+   },
+   "acuerdo_1998_B_chilena": {
+    "limite_1898": 1.08,
+    "chile_pre1994": 1.53,
+    "chile_1994_1998": 1.53,
+    "argentina": 2039.88,
+    "poligonal_1991": 1105.53,
+    "acuerdo_1998_B_argentina": 1430.14
+   },
+   "acuerdo_1998_B_argentina": {
+    "limite_1898": 0.7,
+    "chile_pre1994": 1.53,
+    "chile_1994_1998": 1.53,
+    "argentina": 609.74,
+    "poligonal_1991": 217.78,
+    "acuerdo_1998_B_chilena": 0.0
+   }
+  }
+ }
+}

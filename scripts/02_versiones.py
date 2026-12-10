@@ -1,0 +1,177 @@
+"""Versiones del límite en el Campo de Hielo Sur: países y regiones recortados según cada trazado, y diferencias entre versiones.
+
+Entradas: geojson/chs_trazados.geojson (de 01_trazados_y_zonas.py), fuentes/kml4_laguna_del_desierto.kml y, de solo lectura,
+          ../natural_earth_fix/out/{chl_arg_10m_poligonos, chl_arg_10m_frontera, chl_arg_per_bol_10m_regiones}.geojson.
+Salidas:  geojson/versiones/<versión>.geojson (Chile, Argentina, Magallanes, Aysén, Santa Cruz y, si la hay, zona pendiente),
+          geojson/chs_limites_por_version.geojson, geojson/chs_diferencias_entre_versiones.geojson,
+          geojson/laguna_del_desierto.geojson, comprobaciones/resumen_versiones.json, comprobaciones/versiones.png.
+Uso: python scripts/02_versiones.py
+"""
+import json, itertools, xml.etree.ElementTree as ET
+from pathlib import Path
+from shapely.geometry import LineString, Point, shape, mapping, box
+from shapely.ops import unary_union, polygonize
+from pyproj import Geod
+
+AQUI = Path(__file__).resolve().parent.parent; OUT = AQUI / 'geojson'; COMP = AQUI / 'comprobaciones'; (OUT / 'versiones').mkdir(exist_ok=True)
+NE = AQUI.parent / 'natural_earth_fix/out'
+G = Geod(ellps='WGS84'); NS = {'k': 'http://www.opengis.net/kml/2.2'}
+dist = lambda a, b: G.inv(a[0], a[1], b[0], b[1])[2]
+km2 = lambda g: 0.0 if g.is_empty else abs(G.geometry_area_perimeter(g)[0]) / 1e6
+carga = lambda f: json.load(open(f, encoding='utf-8'))['features']
+def escribe(f, feats): json.dump(dict(type='FeatureCollection', features=feats), open(f, 'w', encoding='utf-8'), ensure_ascii=False)
+caras = lambda lineas: unary_union(list(polygonize(unary_union(lineas))))
+
+# ---------- base ----------
+POL = {f['properties']['ADM0_A3']: f for f in carga(NE / 'chl_arg_10m_poligonos.geojson')}
+REG = {f['properties']['iso_3166_2']: f for f in carga(NE / 'chl_arg_per_bol_10m_regiones.geojson') if f['properties']['iso_3166_2'] in ('CL-MA', 'CL-AI', 'AR-Z')}
+BASE = {k: shape(f['geometry']) for k, f in {**POL, **REG}.items()}
+NOMBRE = {'CHL': 'Chile', 'ARG': 'Argentina', 'CL-MA': 'Región de Magallanes y de la Antártica Chilena', 'CL-AI': 'Región de Aysén', 'AR-Z': 'Provincia de Santa Cruz'}
+FR = {f['properties']['ne_id']: [tuple(c) for c in f['geometry']['coordinates']] for f in carga(NE / 'chl_arg_10m_frontera.geojson')}
+FN = FR[1746707817]; ESQ, N = FN[-2], FN[-1]                      # frontera de la base al norte: ... -> esquina del Fitz Roy -> nodo norte
+T = {f['properties']['id']: [tuple(c) for c in f['geometry']['coordinates']] for f in carga(OUT / 'chs_trazados.geojson')}
+nod = json.load(open(COMP / 'resumen_trazados.json', encoding='utf-8'))['nodos_base']; S, DA = tuple(nod['sur']), tuple(nod['daudet'])
+assert ESQ == tuple(nod['esquina_fitz_roy']) and N == tuple(nod['norte'])
+
+def tramo(c, a, b):
+    """Vértices de la línea c entre los vértices a y b (coincidencia exacta), en ese orden."""
+    i, j = c.index(a), c.index(b); return c[i:j + 1] if i <= j else c[j:i + 1][::-1]
+def une(*ts):
+    r = list(ts[0])
+    for t in ts[1:]: assert r[-1] == t[0], (r[-1], t[0]); r += t[1:]
+    return r
+
+K6 = T['acuerdo1998_secB_fitzroy']; CUMBRE = K6[0] if K6[-1] == N else K6[-1]
+P = next(e for e in (T['argentina_pre1998_secB'][0], T['argentina_pre1998_secB'][-1]) if e != S)
+C = next(e for e in (T['chile_pre1998_secA'][0], T['chile_pre1998_secA'][-1]) if e != DA)
+t98 = tramo(T['traza_hitos_1898'], CUMBRE, DA); k6c = tramo(K6, CUMBRE, N)
+J = [a for a, b in zip(t98, k6c) if a == b][-1]                   # hasta dónde la traza de 1898 va sobre el tramo de 1998
+
+# ---------- Laguna del Desierto (KML del usuario) ----------
+AJ = []; LDD = {}
+for pm in ET.parse(AQUI / 'fuentes/kml4_laguna_del_desierto.kml').getroot().iter('{%s}Placemark' % NS['k']):
+    g = pm.find('k:LineString', NS)
+    if g is not None: LDD[pm.find('k:name', NS).text] = [tuple(map(float, s.split(',')[:2])) for s in g.find('k:coordinates', NS).text.split()]
+ch_ldd, ar_ldd = LDD['Límite reclamado por Chile'], LDD['Límite reclamado por Argentina'][::-1]          # ambos de sur (Fitz Roy) a norte
+LDD['Límite reclamado por Argentina'] = ar_ldd
+LDN = min(FN, key=lambda v: dist(v, ch_ldd[-1]))                 # vértice de la base donde se juntan las dos pretensiones al norte
+for nombre, c in (('Límite reclamado por Chile', ch_ldd), ('Límite reclamado por Argentina', ar_ldd)):
+    for idx, destino, motivo in ((0, CUMBRE, 'cumbre del Fitz Roy del tramo de 1998'), (-1, LDN, 'vértice de la frontera de la base más cercano')):
+        AJ.append(dict(trazado='Laguna del Desierto: ' + nombre, vertice='sur' if idx == 0 else 'norte', metros=round(dist(c[idx], destino), 1), motivo=motivo)); c[idx] = destino
+Z_LDD = max(polygonize(unary_union([LineString(ch_ldd), LineString(ar_ldd)])), key=lambda p: p.area)
+escribe(OUT / 'laguna_del_desierto.geojson',
+        [dict(type='Feature', geometry=mapping(Z_LDD), properties=dict(id='zona_laguna_del_desierto', nombre='Zona en disputa de la Laguna del Desierto (entre ambas pretensiones; resuelta por el laudo de 1994)', km2=round(km2(Z_LDD), 2)))] +
+        [dict(type='Feature', geometry=mapping(LineString(c)), properties=dict(nombre_kml=n, kml='kml4_laguna_del_desierto.kml', extremos_calzados=n.startswith('Límite reclamado'),
+              largo_km=round(G.geometry_length(LineString(c)) / 1000, 2))) for n, c in LDD.items()])
+
+# ---------- cadenas: cada límite como una sola línea desde un vértice de la frontera de la base hasta el Daudet ----------
+ch_chile = une(tramo(T['chile_pre1998_secB'], CUMBRE, C), tramo(T['chile_pre1998_secA'], C, DA))
+a98A = tramo(T['acuerdo1998_secA'], S, DA)
+CAD = {
+    'limite_1898': une(tramo(K6, ESQ, J), tramo(t98, J, DA)),
+    'chile_pre1994': une(ch_ldd[::-1], ch_chile),
+    'chile_1994_1998': une(tramo(K6, ESQ, CUMBRE), ch_chile),
+    'argentina': une(tramo(K6, ESQ, P), tramo(T['argentina_pre1998_secB'], P, S), tramo(T['argentina_pre1998_secA'], S, DA)),
+    'poligonal_1991': une(tramo(K6, ESQ, P), tramo(T['poligonal_1991'], P, DA)),
+    'acuerdo_1998_B_chilena': une(tramo(K6, ESQ, N), tramo(T['chile_post1998'], N, S), a98A),
+    'acuerdo_1998_B_argentina': une(tramo(K6, ESQ, N), tramo(T['argentina_post1998'], N, S), a98A),
+}
+DESC = {
+    'limite_1898': 'Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)',
+    'chile_pre1994': 'Pretensión chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto',
+    'chile_1994_1998': 'Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)',
+    'argentina': 'Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando',
+    'poligonal_1991': 'Propuesta poligonal de 1991 (no ratificada)',
+    'acuerdo_1998_B_chilena': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B',
+    'acuerdo_1998_B_argentina': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B',
+}
+# lado oeste (chileno) de cada cadena: frontera de la base hasta el inicio de la cadena + cadena + cierre lejano por el oeste
+def oeste(c):
+    cola = FN[FN.index(LDN) - 60:FN.index(c[0]) + 1]                    # mismo arranque para todas, así las diferencias entre lados oeste son solo locales
+    return caras([LineString(cola), LineString(c), LineString([DA, (DA[0], -52), (-76, -52), (-76, -48), cola[0]])])
+OESTE = {k: oeste(c) for k, c in CAD.items()}
+for k, w in OESTE.items(): assert w.contains(Point(-73.7, -49.6)) and not w.contains(Point(-72.85, -49.6)) and w.contains(Point(-73.5, -50.9)), k
+
+# ---------- versiones ----------
+VENT = box(-74.6, -51.3, -72.3, -48.6)
+BORDES = [BASE[k].boundary.intersection(VENT) for k in ('CHL', 'ARG', 'SPI')]
+def local(*cads):
+    """Todo lo que queda encerrado entre las cadenas y los bordes de los polígonos de la base (incluye el polígono indeterminado de NE)."""
+    return caras(BORDES + [LineString(CAD[c]) for c in cads])
+VERS = {   # versión -> (cadena que limita a Chile, cadena que limita a Argentina, mapa de Commons)
+    'acuerdo_1998': ('acuerdo_1998_B_argentina', 'acuerdo_1998_B_chilena', 'Límite … según el Acuerdo de 1998 (en uso en la cartografía oficial chilena actual).svg; Southern Patagonian Ice Field border.svg'),
+    'cartografia_argentina': ('argentina', 'argentina', 'Límite … según la cartografía oficial argentina.svg'),
+    'cartografia_chilena_1994_1998': ('chile_1994_1998', 'chile_1994_1998', 'Límite … según la cartografía oficial chilena 1994-1998.svg'),
+    'cartografia_chilena_anterior_1994': ('chile_pre1994', 'chile_pre1994', 'Límite … según la cartografía oficial chilena anterior a 1994.svg'),
+    'poligonal_1991': ('poligonal_1991', 'poligonal_1991', 'Límite … según la propuesta poligonal de 1991.svg'),
+    'limite_1898': ('limite_1898', 'limite_1898', 'Límite histórico … de 1898 en base a los hitos acordados descritos por el perito Moreno en sus memorias.svg'),
+}
+def partes(g): return [p for p in getattr(g, 'geoms', [g]) if not p.is_empty and p.geom_type == 'Polygon']
+def delta(nuevo, viejo): return round(km2(nuevo.difference(viejo)) - km2(viejo.difference(nuevo)), 2)
+TOL = 2e-9                                                           # grados², unos 16 m²: la base ya trae astillas de ese orden entre países y regiones
+RES = dict(ajustes_laguna_del_desierto=AJ, laguna_del_desierto_km2=round(km2(Z_LDD), 2), versiones={}, criterio_regiones=
+           'Lo que gana Chile fuera de sus regiones de la base se asigna entero a la región chilena con la que más contacto tiene; el límite Aysén-Magallanes de la base no se prolonga.')
+GEO = {}
+for v, (cw, ce, commons) in VERS.items():
+    LOC = local(cw, ce); lado_chl = LOC.intersection(OESTE[cw]); lado_arg = LOC.difference(OESTE[ce]); pend = LOC.difference(lado_chl).difference(lado_arg)
+    g = {'CHL': unary_union([BASE['CHL'].difference(LOC), lado_chl]), 'ARG': unary_union([BASE['ARG'].difference(LOC), lado_arg]),
+         'AR-Z': unary_union([BASE['AR-Z'].difference(LOC), lado_arg])}
+    gan = {'CL-MA': [], 'CL-AI': []}
+    for p in partes(lado_chl.difference(unary_union([BASE['CL-MA'], BASE['CL-AI']]))):
+        if p.area < 1e-12: continue
+        gan[max(gan, key=lambda r: p.buffer(1e-5).intersection(BASE[r]).area)].append(p)
+    for r in gan: g[r] = unary_union([BASE[r].difference(LOC), BASE[r].intersection(lado_chl)] + gan[r])
+    # comprobaciones
+    for k, x in g.items(): assert x.is_valid and not x.is_empty, (v, k)
+    chk = dict(solape_CHL_ARG=g['CHL'].intersection(g['ARG']).area - BASE['CHL'].intersection(BASE['ARG']).area, solape_pendiente=pend.intersection(unary_union([g['CHL'], g['ARG']])).area,
+               solape_regiones=sum(g[a].intersection(g[b]).area - BASE[a].intersection(BASE[b]).area for a, b in itertools.combinations(('CL-MA', 'CL-AI', 'AR-Z'), 2)),
+               paises_cobertura=unary_union([g['CHL'], g['ARG'], pend]).symmetric_difference(unary_union([BASE['CHL'], BASE['ARG'], BASE['SPI']])).area,
+               regiones_vs_paises=unary_union([g['CL-MA'], g['CL-AI'], g['AR-Z']]).intersection(LOC).symmetric_difference(unary_union([g['CHL'], g['ARG']]).intersection(LOC)).area)
+    assert all(abs(x) < TOL for x in chk.values()), (v, chk)
+    caja = box(*LOC.buffer(1e-6).bounds)                              # fuera de la zona tocada, los vértices son los de la base
+    for k in g:
+        a, b = set(c for p in partes(g[k]) for c in p.exterior.coords), set(c for p in partes(BASE[k]) for c in p.exterior.coords)
+        assert all(caja.contains(Point(c)) for c in a ^ b), (v, k)
+    feats = [dict(type='Feature', geometry=mapping(g[k]), properties=dict(version=v, nivel='pais' if len(k) == 3 else 'region', codigo=k, nombre=NOMBRE[k],
+                  km2=round(km2(g[k]), 1), km2_respecto_base=delta(g[k], BASE[k]))) for k in ('CHL', 'ARG', 'CL-MA', 'CL-AI', 'AR-Z')]
+    if pend.area > 1e-12: feats.append(dict(type='Feature', geometry=mapping(pend), properties=dict(version=v, nivel='pendiente', codigo='SPI', nombre='Sección B pendiente (Acuerdo de 1998)', km2=round(km2(pend), 2))))
+    escribe(OUT / 'versiones' / f'{v}.geojson', feats); GEO[v] = (g, pend)
+    RES['versiones'][v] = dict(mapa_commons=commons, limite_chile=cw, limite_argentina=ce, km2_respecto_base={NOMBRE[k]: delta(g[k], BASE[k]) for k in g}, pendiente_km2=round(km2(pend), 2),
+                               ganancias_chilenas_asignadas={r: round(sum(km2(p) for p in ps), 2) for r, ps in gan.items()}, comprobaciones_grados2=chk)
+RES['base'] = dict(indeterminado_NE_km2=round(km2(BASE['SPI']), 2), nota='En la base, el polígono indeterminado no pertenece a ningún país ni región; por eso las versiones sin zona pendiente suman más que la base.')
+
+# ---------- límites por versión y diferencias entre pares ----------
+escribe(OUT / 'chs_limites_por_version.geojson', [dict(type='Feature', geometry=mapping(LineString(c)), properties=dict(id=k, descripcion=DESC[k], desde=list(c[0]), hasta=list(c[-1]),
+        largo_km=round(G.geometry_length(LineString(c)) / 1000, 2))) for k, c in CAD.items()])
+dif, MAT = [], {a: {} for a in CAD}
+for a, b in itertools.permutations(CAD, 2):
+    d = OESTE[a].difference(OESTE[b]); d = unary_union([p for p in partes(d) if p.area > 1e-12]); MAT[a][b] = round(km2(d), 2)
+    if MAT[a][b] > 0: dif.append(dict(type='Feature', geometry=mapping(d), properties=dict(chileno_segun=a, argentino_segun=b, km2=MAT[a][b],
+                                      nombre=f'Chileno según «{a}» y argentino según «{b}»')))
+escribe(OUT / 'chs_diferencias_entre_versiones.geojson', dif)
+for a, b in itertools.combinations(CAD, 2):                           # las dos mitades de cada par no se pisan
+    assert OESTE[a].difference(OESTE[b]).intersection(OESTE[b].difference(OESTE[a])).area < 1e-13
+RES['diferencias_km2'] = dict(lectura='fila = límite según el cual es chileno; columna = límite según el cual es argentino', matriz=MAT)
+json.dump(RES, open(COMP / 'resumen_versiones.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
+
+# ---------- imagen ----------
+import matplotlib; matplotlib.use('Agg'); import matplotlib.pyplot as plt
+fig, axs = plt.subplots(1, 6, figsize=(30, 13)); x0, x1, y0, y1 = -73.75, -72.6, -50.87, -48.85
+COL = {'CL-MA': '#e9a3a3', 'CL-AI': '#f3cfa0', 'AR-Z': '#a9c3e8'}
+for ax, (v, (g, pend)) in zip(axs, GEO.items()):
+    for k, c in COL.items():
+        for p in partes(g[k].intersection(box(x0, y0, x1, y1))): ax.fill(*p.exterior.xy, color=c, zorder=0)
+    for p in partes(pend): ax.fill(*p.exterior.xy, color='#888', zorder=1)
+    for k in ('CHL', 'ARG'):
+        for p in partes(g[k].intersection(box(x0, y0, x1, y1))): ax.plot(*p.exterior.xy, color='k', lw=1.3, zorder=3)
+    for k in ('CHL', 'ARG', 'SPI'):
+        for p in partes(BASE[k].intersection(box(x0, y0, x1, y1))): ax.plot(*p.exterior.xy, color='w', lw=.6, ls=':', zorder=2)
+    d = RES['versiones'][v]['km2_respecto_base']
+    ax.set_title(v + '\n' + '\n'.join(f'{n}: {x:+.1f} km²' for n, x in d.items()) + (f"\npendiente: {RES['versiones'][v]['pendiente_km2']} km²" if pend.area > 1e-12 else ''), fontsize=8)
+    ax.set_xlim(x0, x1); ax.set_ylim(y0, y1); ax.set_aspect(1.54); ax.set_xticks([]); ax.set_yticks([])
+fig.suptitle('Versiones del límite: Magallanes (rosado), Aysén (naranjo), Santa Cruz (celeste), pendiente (gris); base NE en blanco punteado. Cifras: km² respecto de la base')
+fig.tight_layout(); fig.savefig(COMP / 'versiones.png', dpi=70)
+
+print('Laguna del Desierto km2', RES['laguna_del_desierto_km2'], AJ)
+for v, r in RES['versiones'].items(): print(v, r['km2_respecto_base'], 'pend', r['pendiente_km2'], r['ganancias_chilenas_asignadas'], {k: f'{x:.1e}' for k, x in r['comprobaciones_grados2'].items()})
+print('matriz', json.dumps(MAT))

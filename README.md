@@ -1,0 +1,123 @@
+# Campo de Hielo Patagónico Sur: trazados del límite Chile–Argentina
+
+GeoJSON de la cuestión limítrofe del Campo de Hielo Patagónico Sur (y de la Laguna del Desierto), generados desde los KML del autor y calzados con una base Natural Earth 1:10 M, para reutilizarlos en mapas hechos sobre esa misma base.
+
+```
+fuentes/         KML originales (copias sin modificar)
+scripts/         01_trazados_y_zonas.py y 02_versiones.py (en ese orden)
+geojson/         capas resultantes; geojson/versiones/ trae un archivo por versión del límite
+comprobaciones/  imágenes de control y resúmenes JSON con ajustes, áreas y validaciones
+```
+
+Requiere Python con `shapely`, `pyproj` y `matplotlib`. Los scripts leen la base desde `../natural_earth_fix/out/` (solo lectura).
+
+## Fuentes
+
+| Archivo | Contenido |
+|---|---|
+| `kml1_cuestion_limitrofe_chs.kml` | Traza de 1898, pretensiones chilena y argentina anteriores a 1998 (secciones A y B), Acuerdo de 1998 (Sección A y tramo del Fitz Roy), rectángulo de la Sección B pendiente, poligonal de 1991 e hitos de 1898 |
+| `kml2_situacion_post_1998.kml` | Las dos pretensiones en la Sección B recortadas a los puntos del Acuerdo de 1998 |
+| `kml3_linea_mariano_moreno_torre_post_1998.kml` | Línea entre el cordón Mariano Moreno y el cordón Torre |
+| `kml4_laguna_del_desierto.kml` | Disputa de la Laguna del Desierto: pretensiones chilena y argentina, mapa del laudo de 1902, demarcador de 1903 y dos tramos menores |
+
+La recreación del límite de 1898 es de Cedomir Marangunic y Juan Ignacio Ipinza. Índice de versiones: categoría de Wikimedia Commons [Southern Patagonian Ice Field international boundary](https://commons.wikimedia.org/wiki/Category:Southern_Patagonian_Ice_Field_international_boundary) (consultada el 10-12-2026, solo lectura).
+
+### Base cartográfica
+
+La base **no es Natural Earth 6**. Es Natural Earth 10m v5.1.0 con la frontera Chile–Argentina rehecha con LSIB (trabajo de `natural_earth_fix/`): `chl_arg_10m_poligonos`, `chl_arg_10m_frontera` y `chl_arg_per_bol_10m_regiones`. De Natural Earth 6 solo hay en disco tierra y barreras de hielo (preliminar), sin límites políticos.
+
+## Capas
+
+| Archivo | Qué es |
+|---|---|
+| `chs_trazados_kml.geojson` | Los 11 trazados tal como vienen en los KML 1 a 3 |
+| `chs_trazados.geojson` | Los mismos, con los extremos calzados (ver método) |
+| `chs_limites_por_version.geojson` | Cada versión del límite como una sola línea continua desde la frontera de la base hasta el cerro Daudet |
+| `chs_zonas.geojson` | Zonas en disputa, sin solapes entre sí |
+| `chs_zonas_agregadas.geojson` | Zonas completas (se solapan con las anteriores) |
+| `chs_diferencias_entre_versiones.geojson` | Para cada par de versiones, lo que es chileno según una y argentino según la otra |
+| `laguna_del_desierto.geojson` | Zona en disputa de la Laguna del Desierto y sus trazados |
+| `chs_rectangulo_acuerdo_1998.geojson`, `chs_hitos_1898.geojson` | Rectángulo de la Sección B del Acuerdo e hitos de 1898 |
+| `versiones/*.geojson` | Chile, Argentina, Magallanes, Aysén y Santa Cruz según cada versión |
+
+### Versiones y mapas de Commons
+
+| Versión (`versiones/`) | Mapa de Commons | Trazados usados |
+|---|---|---|
+| `acuerdo_1998` | «…según el Acuerdo de 1998 (en uso en la cartografía oficial chilena actual)», «Southern Patagonian Ice Field border.svg», «Límites Campo de Hielo Patagónico Sur.svg» | Tramo Fitz Roy y Sección A de 1998; Sección B pendiente entre ambas pretensiones |
+| `cartografia_argentina` | «…según la cartografía oficial argentina» | Pretensión argentina anterior a 1998, secciones A y B |
+| `cartografia_chilena_1994_1998` | «…según la cartografía oficial chilena 1994-1998», «…antes de 1998» | Pretensión chilena anterior a 1998 |
+| `cartografia_chilena_anterior_1994` | «…según la cartografía oficial chilena anterior a 1994», «…antes de 1994», «Southern Patagonian Ice Field dispute before 1994.svg» | La anterior más la pretensión chilena en la Laguna del Desierto |
+| `poligonal_1991` | «…según la propuesta poligonal de 1991» | Poligonal de 1991 |
+| `limite_1898` | «Límite histórico … de 1898 …» (dos SVG y un PNG) | Traza de 1898 |
+
+Todas las versiones de la serie están en los KML; no hubo que extraer nada de los SVG. En `cartografia_argentina`, `poligonal_1991` y `limite_1898` el límite al norte del Fitz Roy es el de la base (laudo de 1994): el mapa de la poligonal en Commons muestra además la Laguna del Desierto «en disputa en 1991», que aquí va aparte en `laguna_del_desierto.geojson`.
+
+Otros archivos de la categoría, no usados como geometría: mapas históricos escaneados (1898, laudo de 1902, Zacarías Sánchez 1910, Anuario 1912, Ludwig 1914, político de Chile 1929, carta IGM 4973), fotografías e imágenes satelitales (Laguna Escondida, Circo de los Altares, glaciar Perito Moreno, Anexo II del Acuerdo), mapas de localización (Magallanes, Santa Cruz, Los Glaciares, perspectivas chilena y argentina), «Disputed territory … .svg» y las páginas `Data:Southern Patagonian Ice Field dispute.map` y `Data:Historical boundary … 1898.map`. Estas dos últimas no se compararon con los KML.
+
+## Método de calce
+
+1. **Nodos de la base.** La frontera de la base ya comparte dos vértices con el KML 1: el fin del tramo Fitz Roy de 1998 (−73,097509; −49,283931) y el inicio de la Sección A (−73,450125; −49,789447). Los extremos de las pretensiones se reemplazan por esos vértices (109 a 203 m).
+2. **Cerro Daudet.** Los cinco trazados que terminan ahí se llevan al vértice Daudet de la base, 560 m al este del hito del KML (75 a 581 m).
+3. **Fitz Roy.** La base no pasa por la cumbre (queda a unos 390 m). Solo se mueve 3 m la esquina del tramo de 1998 al vértice de la base; los extremos en la cumbre quedan como en el KML.
+4. **Empalmes entre trazados.** Extremos que debían coincidir se igualan (0,1 a 24 m); en el Huemul se agrega un segmento de 22 m.
+5. **Línea Moreno–Torre.** Su inicio va al vértice más cercano de la pretensión argentina (198 m) y su fin a un vértice del tramo de 1998 (8 m).
+6. **Laguna del Desierto.** Las dos pretensiones se juntan al sur en la cumbre del Fitz Roy (2 y 13 m) y al norte en el vértice más cercano de la base (128 y 171 m).
+7. **Versiones.** Todo lo encerrado entre cada límite y los bordes de los polígonos de la base se reasigna: al oeste del límite, Chile; al este, Argentina. Fuera de esa zona los vértices son los de la base.
+8. **Regiones.** Santa Cruz sigue a Argentina. Lo que Chile gana fuera de sus regiones de la base se asigna entero a la región con la que más contacto tiene; el límite Aysén–Magallanes de la base, que llega a la frontera en −73,1412; −49,2158, no se prolonga. En la práctica todo el Campo de Hielo Sur queda en Magallanes y la Laguna del Desierto en Aysén.
+
+No se suaviza ni se redibuja ningún trazado. El detalle de cada ajuste está en `comprobaciones/resumen_trazados.json` y `resumen_versiones.json`.
+
+## Áreas (km², geodésicas sobre WGS84)
+
+### Zonas
+
+| Zona | km² | Mapa de referencia |
+|---|---|---|
+| Sección B pendiente desde 1998 (entre ambas pretensiones) | 1430,14 | 1501 |
+| — al sur de la línea Moreno–Torre | 1412,30 | |
+| — entre la línea Moreno–Torre y el paralelo del punto B | 17,84 | |
+| Diferencia entre la pretensión argentina anterior a 1998 y la limitada por el Acuerdo | 151,50 | 160 |
+| Las dos anteriores combinadas (triángulo norte) | 169,34 | 160 |
+| Sección A entre pretensiones, al oeste del límite de 1998 | 456,03 | 456 |
+| Sección A entre pretensiones, al este del límite de 1998 | 496,11 | |
+| Zona entre pretensiones anterior a 1998, Sección B | 1595,84 | |
+| Zona entre pretensiones anterior a 1998, Sección A | 952,14 | |
+| Laguna del Desierto | 482,57 | |
+
+### Cambio respecto de la base por versión
+
+En la base, el polígono indeterminado de Natural Earth (1455,39 km²) no es de ningún país ni región; por eso las versiones sin zona pendiente suman más que la base.
+
+| Versión | Chile | Argentina | Magallanes | Aysén | Santa Cruz | Pendiente |
+|---|---|---|---|---|---|---|
+| `acuerdo_1998` | +16,29 | +8,96 | +16,29 | 0 | +8,96 | 1430,14 |
+| `cartografia_argentina` | −587,34 | +2042,73 | −587,34 | 0 | +2042,73 | |
+| `cartografia_chilena_1994_1998` | +1960,72 | −505,34 | +1960,72 | 0 | −505,34 | |
+| `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1960,59 | +479,66 | −984,87 | |
+| `poligonal_1991` | +481,68 | +973,83 | +481,68 | 0 | +973,83 | |
+| `limite_1898` | +2220,62 | −765,24 | +2220,62 | 0 | −765,24 | |
+
+### Diferencias entre versiones
+
+Cada celda es lo que es chileno según el límite de la fila y argentino según el de la columna.
+
+| Chileno según ↓ / argentino según → | 1898 | Chile pre-1994 | Chile 1994–1998 | Argentina | Poligonal 1991 | 1998 + B chilena | 1998 + B argentina |
+|---|---|---|---|---|---|---|---|
+| **1898** | | 369,42 | 369,42 | 2808,23 | 1739,21 | 775,28 | 2205,03 |
+| **Chile pre-1994** | 589,05 | | 479,66 | 3027,67 | 1966,61 | 995,35 | 2425,49 |
+| **Chile 1994–1998** | 109,51 | 0,13 | | 2548,10 | 1487,04 | 515,81 | 1945,95 |
+| **Argentina** | 0,27 | 0,08 | 0,04 | | 3,26 | 6,10 | 6,10 |
+| **Poligonal 1991** | 0,07 | 7,82 | 7,78 | 1071,94 | | 140,60 | 683,16 |
+| **1998 + B chilena** | 1,08 | 1,53 | 1,53 | 2039,88 | 1105,53 | | 1430,14 |
+| **1998 + B argentina** | 0,70 | 1,53 | 1,53 | 609,74 | 217,78 | 0 | |
+
+Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen el mismo cordón se cruzan.
+
+## Limitaciones
+
+- Las cifras del mapa de referencia para la Sección B (1501) y el triángulo norte (160) no se reproducen con estos trazados; la de 456 sí.
+- La línea de 1998 de la Sección A del KML y la frontera LSIB de la base son dos versiones del mismo límite: difieren en unos 14 km² a cada lado.
+- La línea de 1998 Sección A se cruza a sí misma en un par de lazos y la pretensión argentina de la Sección A tiene una espiga junto al nodo sur; se dejaron como están en el KML.
+- La línea Moreno–Torre no tiene atribución en su KML.
+- En la Laguna del Desierto, la pretensión argentina del KML y la frontera de la base no coinciden exactamente: la zona mide 482,57 km², pero la versión anterior a 1994 le suma a Aysén 479,66 km².

@@ -31,7 +31,7 @@ Orden de ejecución: `01_trazados_y_zonas.py`, `02_versiones.py`, `03_catalogo.p
 | `kml3_linea_mariano_moreno_torre_post_1998.kml` | Línea entre el cordón Mariano Moreno y el cordón Torre |
 | `kml4_laguna_del_desierto.kml` | Disputa de la Laguna del Desierto: pretensiones chilena y argentina, mapa del laudo de 1902, demarcador de 1903 y dos tramos menores |
 
-La recreación del límite de 1898 es de Cedomir Marangunic y Juan Ignacio Ipinza. Índice de versiones: categoría de Wikimedia Commons [Southern Patagonian Ice Field international boundary](https://commons.wikimedia.org/wiki/Category:Southern_Patagonian_Ice_Field_international_boundary) (consultada el 10-12-2026, solo lectura).
+La recreación del límite de 1898 es de Cedomir Marangunic, Juan Ignacio Ipinza Mayor y Helios Murialdo. Índice de versiones: categoría de Wikimedia Commons [Southern Patagonian Ice Field international boundary](https://commons.wikimedia.org/wiki/Category:Southern_Patagonian_Ice_Field_international_boundary) (consultada el 10-12-2026, solo lectura).
 
 ### Base cartográfica
 
@@ -162,6 +162,12 @@ Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen e
 | Poligonal de 1991 y Acuerdo de 1998 con la Sección B argentina (`poligonal_1991` / `acuerdo_1998_B_argentina`) | 686,62 | 206,26 | 892,88 |
 | Acuerdo de 1998 con la Sección B chilena y pretensión argentina (`acuerdo_1998_B_chilena` / `argentina`) | 2035,33 | 6,07 | 2041,40 |
 | Acuerdo de 1998 con la Sección B argentina y pretensión argentina (`acuerdo_1998_B_argentina` / `argentina`) | 594,59 | 6,09 | 600,68 |
+
+## Créditos
+
+- **Trazado del límite de 1898:** recreación de Cedomir Marangunic, Juan Ignacio Ipinza Mayor y Helios Murialdo, siguiendo los cordones que rodean los hitos acordados por los peritos en las actas de 1898.
+- **KML, mapas de referencia y compilación:** Janitoalevic (Wikimedia Commons).
+- **Base cartográfica:** Natural Earth y LSIB.
 
 ## Limitaciones
 

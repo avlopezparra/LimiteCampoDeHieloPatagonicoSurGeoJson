@@ -23,7 +23,7 @@ carga = lambda f: json.load(open(f, encoding='utf-8'))['features']
 
 # (kml, n.º de placemark) -> id, pretensión/acuerdo, país. Interpretación mía donde el KML no lo dice (ver resumen.json).
 META = {
-    (1, 0): ('traza_hitos_1898', 'Recreación del límite según los hitos de las actas de los peritos de 1898 (Marangunic e Ipinza)', None),
+    (1, 0): ('traza_hitos_1898', 'Recreación del límite según los hitos de las actas de los peritos de 1898 (Marangunic, Ipinza y Murialdo)', None),
     (1, 1): ('chile_pre1998_secB', 'Pretensión chilena anterior a 1998, Sección B', 'Chile'),
     (1, 2): ('chile_pre1998_secA', 'Pretensión chilena anterior a 1998, Sección A', 'Chile'),
     (1, 3): ('argentina_pre1998_secA', 'Pretensión argentina anterior a 1998, Sección A', 'Argentina'),

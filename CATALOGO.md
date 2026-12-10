@@ -2,6 +2,8 @@
 
 Guía para elegir el archivo correcto. Todo está en WGS84 (EPSG:4326), coordenadas lon, lat. Las áreas (`km2`) son geodésicas. El método y las limitaciones están en `README.md`.
 
+El trazado del límite de 1898 (`traza_hitos_1898`, `limite_1898` y lo que deriva de ellos) es una recreación de Cedomir Marangunic, Juan Ignacio Ipinza Mayor y Helios Murialdo.
+
 ## Qué usar según lo que quieras mostrar
 
 - **La situación actual (por ejemplo, para un video):** `versiones/acuerdo_1998`. Trae el límite vigente del Acuerdo de 1998 y la Sección B pendiente como zona aparte (`nivel` = `pendiente`, 1440,75 km²). Para la zona sola, `chs_zonas_agregadas` → `zona_B_post1998`; para las dos líneas que la encierran, `chs_limites_por_version` → `acuerdo_1998_B_chilena` y `acuerdo_1998_B_argentina`.
@@ -31,15 +33,15 @@ El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `argentina__vs__limite_1898` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)» | 2804.25 km² |
+| `argentina__vs__limite_1898` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» | 2804.25 km² |
 | `argentina__vs__chile_1994_1998` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 2543.89 km² |
 | `argentina__vs__poligonal_1991` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Propuesta poligonal de 1991 (no ratificada)» | 1073.32 km² |
 | `argentina__vs__acuerdo_1998_B_chilena` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 2041.4 km² |
 | `argentina__vs__acuerdo_1998_B_argentina` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 600.68 km² |
-| `limite_1898__vs__chile_1994_1998` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)» y «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 478.94 km² |
-| `limite_1898__vs__poligonal_1991` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)» y «Propuesta poligonal de 1991 (no ratificada)» | 1735.16 km² |
-| `limite_1898__vs__acuerdo_1998_B_chilena` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 776.69 km² |
-| `limite_1898__vs__acuerdo_1998_B_argentina` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 2216.68 km² |
+| `limite_1898__vs__chile_1994_1998` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 478.94 km² |
+| `limite_1898__vs__poligonal_1991` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Propuesta poligonal de 1991 (no ratificada)» | 1735.16 km² |
+| `limite_1898__vs__acuerdo_1998_B_chilena` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 776.69 km² |
+| `limite_1898__vs__acuerdo_1998_B_argentina` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 2216.68 km² |
 | `chile_1994_1998__vs__poligonal_1991` | Área entre «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Propuesta poligonal de 1991 (no ratificada)» | 1490.7 km² |
 | `chile_1994_1998__vs__acuerdo_1998_B_chilena` | Área entre «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 518.36 km² |
 | `chile_1994_1998__vs__acuerdo_1998_B_argentina` | Área entre «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 1959.11 km² |
@@ -89,7 +91,7 @@ Cada límite como una sola línea continua, desde el norte de la Laguna del Desi
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `limite_1898` | Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza) | 315.76 km |
+| `limite_1898` | Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo) | 315.76 km |
 | `chile_pre1994` | Pretensión chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto | 259.8 km |
 | `chile_1994_1998` | Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994) | 287.5 km |
 | `argentina` | Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando | 369.38 km |

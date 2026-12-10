@@ -82,7 +82,7 @@ CAD = {
     'acuerdo_1998_B_argentina': une(K6V(N), tramo(T['argentina_post1998'], N, S), a98A),
 }
 DESC = {
-    'limite_1898': 'Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic e Ipinza)',
+    'limite_1898': 'Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)',
     'chile_pre1994': 'Pretensión chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto',
     'chile_1994_1998': 'Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)',
     'argentina': 'Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando',

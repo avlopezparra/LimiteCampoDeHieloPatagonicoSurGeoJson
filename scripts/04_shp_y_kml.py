@@ -50,8 +50,9 @@ for f in sorted((AQUI / 'geojson').rglob('*.geojson')):
     pm = []
     for x in fs:
         p = x['properties']; tit = p.get('id') or p.get('nombre') or p.get('nombre_kml') or p.get('codigo') or ''
-        pm.append(f'<Placemark><name>{escape(txt(tit))}</name><ExtendedData>' + ''.join(f'<Data name="{k}"><value>{escape(txt(v))}</value></Data>' for k, v in p.items()) + f"</ExtendedData>{kml_geom(x['geometry'])}</Placemark>")
-    dest.write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{escape(rel.name)}</name>\n' + '\n'.join(pm) + '\n</Document></kml>\n', encoding='utf-8')
+        if p.get('km2') is not None: tit = f"{txt(tit)} ({p['km2']} km²)"                    # el área a la vista en el nombre
+        pm.append(f'<Placemark><name>{escape(txt(tit))}</name><styleUrl>#e</styleUrl><ExtendedData>' + ''.join(f'<Data name="{k}"><value>{escape(txt(v))}</value></Data>' for k, v in p.items()) + f"</ExtendedData>{kml_geom(x['geometry'])}</Placemark>")
+    dest.write_text(f'<?xml version="1.0" encoding="UTF-8"?>\n<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>{escape(rel.name)}</name>\n<Style id="e"><LineStyle><color>ff0000cc</color><width>2</width></LineStyle><PolyStyle><color>660000cc</color></PolyStyle></Style>\n' + '\n'.join(pm) + '\n</Document></kml>\n', encoding='utf-8')
 
 # comprobación: cada shapefile se vuelve a leer y el total de entidades coincide con los GeoJSON
 leidas = sum(len(shapefile.Reader(str(s))) for s in (AQUI / 'shp').rglob('*.shp'))

@@ -73,6 +73,8 @@ def inserta(key, p, motivo):
 for key in [(2, 0, 0), (2, 1, 0)]: mueve(key, -1, N, 'nodo norte de la base (fin del tramo Fitz Roy del Acuerdo de 1998)')
 mueve((2, 1, 0), 0, S, 'nodo sur de la base (inicio de la Sección A del Acuerdo de 1998)')
 mueve((2, 0, 1), -1, S, 'nodo sur de la base')
+# El Acuerdo de 1998 dice que desde el punto B la línea sigue por el paralelo hacia el oeste: el primer vértice al oeste toma la latitud del nodo norte.
+mueve((2, 1, 0), -2, (L[2, 1, 0][-2][0], N[1]), 'paralelo del punto B (Acuerdo de 1998): el borde norte de la Sección B queda recto hacia el oeste')
 for key in [(1, 3, 0), (1, 4, 0)]: mueve(key, 0, S, 'nodo sur de la base')
 for key in [(1, 0, 0), (1, 2, 0), (1, 3, 0), (1, 7, 0), (1, 8, 0)]: mueve(key, -1, DA, 'vértice del cerro Daudet en la frontera de la base')
 mueve((1, 6, 0), 10, ESQ, 'vértice de la base junto al Fitz Roy (esquina del tramo de 1998)')

@@ -85,6 +85,26 @@ DESC = {
     'acuerdo_1998_B_chilena': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B',
     'acuerdo_1998_B_argentina': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B',
 }
+# Tramo final hacia el Daudet: ahí los trazados y la frontera de la base dibujan el mismo cordón con formas distintas y dejaban franjas delgadas.
+# A pedido del autor, cada cadena termina siguiendo la frontera de la base (no la geometría del KML) desde donde se le acerca a menos de 500 m:
+#  a) desde el primer vértice a partir del cual toda la cadena queda a menos de 500 m de la frontera de la base, o
+#  b) desde el vértice más cercano a la punta suroeste de la frontera de la base junto al Daudet,
+# siempre que ese vértice quede a menos de 500 m de un vértice de la base; se usa el que quede más atrás. Si ninguno cumple, la cadena no cambia.
+FS = FR[1746708697]; BDA = FS[FS.index(DA):] if FS.index(DA) < FS.index(S) else FS[:FS.index(DA) + 1][::-1]      # frontera de la base desde el Daudet hacia el norte
+LBDA = LineString(BDA); PUNTA = BDA[2]; PEGA = {}
+def a_base(p): q = LBDA.interpolate(LBDA.project(Point(p))); return dist(p, (q.x, q.y))
+def pega(k, c):
+    j = len(c) - 1
+    while j > 0 and a_base(c[j - 1]) < 500: j -= 1
+    jp = min(range(len(c)), key=lambda i: dist(c[i], PUNTA))
+    cand = [(j, B) for j, B in ((j, min(BDA, key=lambda v: dist(v, c[j]))), (jp, PUNTA)) if dist(c[j], B) < 500 and BDA.index(B) > 0 and j > 0]
+    if not cand: PEGA[k] = 'sin cambio'; return c
+    j, B = min(cand)
+    PEGA[k] = dict(desde_vertice_base=B, vertice_del_trazado_reemplazado=c[j], metros=round(dist(c[j], B), 1), km_de_trazado_reemplazados=round(G.geometry_length(LineString(c[j:])) / 1000, 2),
+                   km_de_frontera_base=round(G.geometry_length(LineString(BDA[:BDA.index(B) + 1])) / 1000, 2))
+    return c[:j] + BDA[:BDA.index(B) + 1][::-1]
+CAD = {k: pega(k, c) for k, c in CAD.items()}
+
 # lado oeste (chileno) de cada cadena: frontera de la base hasta el inicio de la cadena + cadena + cierre lejano por el oeste
 def oeste(c):
     cola = FN[FN.index(LDN) - 60:FN.index(c[0]) + 1]                    # mismo arranque para todas, así las diferencias entre lados oeste son solo locales
@@ -171,6 +191,7 @@ for a, b in itertools.permutations(CAD, 2):
 escribe(OUT / 'chs_diferencias_entre_versiones.geojson', dif)
 for a, b in itertools.combinations(CAD, 2):                           # las dos mitades de cada par no se pisan
     assert OESTE[a].difference(OESTE[b]).intersection(OESTE[b].difference(OESTE[a])).area < 1e-13
+RES['tramo_final_pegado_a_la_base'] = PEGA
 RES['diferencias_km2'] = dict(lectura='fila = límite según el cual es chileno; columna = límite según el cual es argentino', matriz=MAT)
 json.dump(RES, open(COMP / 'resumen_versiones.json', 'w', encoding='utf-8'), ensure_ascii=False, indent=1)
 
@@ -194,3 +215,4 @@ fig.tight_layout(rect=(0, 0, 1, .96)); fig.savefig(COMP / 'versiones.png', dpi=7
 print('Laguna del Desierto km2', RES['laguna_del_desierto_km2'], AJ)
 for v, r in RES['versiones'].items(): print(v, r['km2_respecto_base'], 'pend', r['pendiente_km2'], r['ganancias_chilenas_asignadas'], {k: f'{x:.1e}' for k, x in r['comprobaciones_grados2'].items()})
 print('matriz', json.dumps(MAT))
+for k, x in PEGA.items(): print('pega', k, x)

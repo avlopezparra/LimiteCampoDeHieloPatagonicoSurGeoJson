@@ -79,6 +79,21 @@
    "motivo": "nodo sur de la base"
   },
   {
+   "trazado": "argentina_post1998",
+   "parte": 0,
+   "vertice": -2,
+   "de": [
+    -73.458813,
+    -49.29117
+   ],
+   "a": [
+    -73.458813,
+    -49.283931
+   ],
+   "metros": 805.1,
+   "motivo": "paralelo del punto B (Acuerdo de 1998): el borde norte de la Sección B queda recto hacia el oeste"
+  },
+  {
    "trazado": "argentina_pre1998_secA",
    "parte": 0,
    "vertice": "inicio",
@@ -370,8 +385,8 @@
    "km2": 0
   },
   "excedente_argentino_pre1998": {
-   "astillas": 0,
-   "km2": 0
+   "astillas": 1,
+   "km2": 0.017
   },
   "zona_pre1998_secB": {
    "astillas": 2,
@@ -394,14 +409,14 @@
   "base_menos_nuevo_km2": 0,
   "nuevo_menos_base_km2": 0.0,
   "solape_CHL_ARG_grados2": 1.0122685764057209e-10,
-  "solape_CHL_B": 1.4583035795989622e-16,
+  "solape_CHL_B": 1.4699048459546538e-16,
   "solape_ARG_B": 1.5448365271685296e-16,
   "zona_base_SPI_km2": 1455.39,
-  "zona_B_km2": 1430.14,
+  "zona_B_km2": 1440.76,
   "excedente_1998_sobre_ARG_de_la_base_km2": 0.333,
   "secA_oeste_sobre_ARG_de_la_base_km2": 14.2,
   "secA_este_sobre_CHL_de_la_base_km2": 14.94,
-  "pasa_a_CHL_km2": 11.98,
+  "pasa_a_CHL_km2": 1.36,
   "pasa_a_ARG_km2": 13.27,
   "solape_CHL_ARG_que_ya_traia_la_base": 1.0122685764057209e-10
  },
@@ -410,13 +425,13 @@
    "km2": 1412.3
   },
   "zona_B_norte_linea_moreno_torre": {
-   "km2": 17.84
+   "km2": 28.46
   },
   "excedente_argentino_pre1998": {
-   "km2": 151.5,
+   "km2": 140.9,
    "km2_imagen": 160,
-   "diferencia_km2": -8.5,
-   "diferencia_pct": -5.3
+   "diferencia_km2": -19.1,
+   "diferencia_pct": -11.9
   },
   "secA_pre1998_al_oeste_de_1998": {
    "km2": 456.03,
@@ -428,10 +443,10 @@
    "km2": 496.11
   },
   "zona_B_post1998": {
-   "km2": 1430.14,
+   "km2": 1440.76,
    "km2_imagen": 1501,
-   "diferencia_km2": -70.86,
-   "diferencia_pct": -4.7
+   "diferencia_km2": -60.24,
+   "diferencia_pct": -4.0
   },
   "zona_pre1998_secB": {
    "km2": 1595.84
@@ -440,9 +455,9 @@
    "km2": 952.14
   },
   "triangulo_norte_combinado": {
-   "km2": 169.34,
+   "km2": 169.36,
    "km2_imagen": 160,
-   "diferencia_km2": 9.34,
+   "diferencia_km2": 9.36,
    "diferencia_pct": 5.8
   }
  }

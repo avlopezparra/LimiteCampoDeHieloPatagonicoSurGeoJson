@@ -9,7 +9,7 @@ Uso: python scripts/02_versiones.py
 """
 import json, itertools, xml.etree.ElementTree as ET
 from pathlib import Path
-from shapely.geometry import LineString, Point, shape, mapping, box
+from shapely.geometry import LineString, Point, Polygon, shape, mapping, box
 from shapely.ops import unary_union, polygonize, split
 from pyproj import Geod
 
@@ -111,6 +111,18 @@ VERS = {   # versión -> (cadena que limita a Chile, cadena que limita a Argenti
 FIN_REG = tuple(next(f for f in carga(NE / 'chl_arg_per_bol_10m_lineas_regionales.geojson') if (f['properties']['NAME'] or '').startswith('Aisén del General Carlos Ibáñez del Campo - Magallanes'))['geometry']['coordinates'][-1])
 e = 1e-6; CORTE = LineString([(FIN_REG[0] - e * (CUMBRE[0] - FIN_REG[0]), FIN_REG[1] - e * (CUMBRE[1] - FIN_REG[1])), CUMBRE])    # arranca 0,01 m antes para cortar el borde con seguridad
 def partes(g): return [p for p in getattr(g, 'geoms', [g]) if not p.is_empty and p.geom_type == 'Polygon']
+def sin_espigas(g, zona):
+    """Quita las idas y vueltas de ancho cero (A, B, A) que la unión deja donde un límite cruza un segmento de la frontera de la base. Solo toca polígonos de la zona."""
+    def anillo(c):
+        c = list(c)[:-1]; i = 0
+        while len(c) > 3 and i < len(c):
+            a, b = c[i - 1], c[(i + 1) % len(c)]
+            if abs(a[0] - b[0]) < 1e-7 and abs(a[1] - b[1]) < 1e-7:      # 1e-7 grados ~ 1 cm
+                for j in sorted((i, (i + 1) % len(c)), reverse=True): del c[j]
+                i = max(i - 2, 0)
+            else: i += 1
+        return c + c[:1]
+    return unary_union([Polygon(anillo(p.exterior.coords), [anillo(r.coords) for r in p.interiors]) if p.intersects(zona) else p for p in partes(g)])
 def delta(nuevo, viejo): return round(km2(nuevo.difference(viejo)) - km2(viejo.difference(nuevo)), 2)
 TOL = 2e-9                                                           # grados², unos 16 m²: la base ya trae astillas de ese orden entre países y regiones
 RES = dict(ajustes_laguna_del_desierto=AJ, laguna_del_desierto_km2=round(km2(Z_LDD), 2), versiones={}, criterio_regiones=
@@ -118,7 +130,7 @@ RES = dict(ajustes_laguna_del_desierto=AJ, laguna_del_desierto_km2=round(km2(Z_L
            prolongacion_limite_regional=dict(desde=FIN_REG, hasta=CUMBRE, largo_km=round(dist(FIN_REG, CUMBRE) / 1000, 2)))
 GEO = {}
 for v, (cw, ce, commons) in VERS.items():
-    LOC = local(cw, ce); lado_chl = LOC.intersection(OESTE[cw]); lado_arg = LOC.difference(OESTE[ce]); pend = LOC.difference(lado_chl).difference(lado_arg)
+    LOC = local(cw, ce); lado_chl = LOC.intersection(OESTE[cw]); lado_arg = LOC.difference(OESTE[ce]); pend = unary_union([p for p in partes(LOC.difference(lado_chl).difference(lado_arg)) if p.area > 1e-13])
     g = {'CHL': unary_union([BASE['CHL'].difference(LOC), lado_chl]), 'ARG': unary_union([BASE['ARG'].difference(LOC), lado_arg]),
          'AR-Z': unary_union([BASE['AR-Z'].difference(LOC), lado_arg])}
     zona_v = box(*LOC.buffer(1e-6).bounds); chl_v = g['CHL'].intersection(zona_v)
@@ -128,13 +140,13 @@ for v, (cw, ce, commons) in VERS.items():
         if p.area < 1e-13: continue
         gan[max(gan, key=lambda r: p.buffer(1e-5).intersection(BASE[r]).area)].append(p)
     for r in gan: g[r] = unary_union([BASE[r].difference(LOC), BASE[r].intersection(lado_chl)] + gan[r])
-    g = {k: unary_union(partes(x)) for k, x in g.items()}             # fuera las líneas sueltas que deja una intersección de bordes que solo se tocan
+    g = {k: sin_espigas(x, zona_v) for k, x in g.items()}             # fuera las líneas sueltas que deja una intersección de bordes que solo se tocan
     # comprobaciones
     for k, x in g.items(): assert x.is_valid and not x.is_empty and x.geom_type in ('Polygon', 'MultiPolygon'), (v, k, x.geom_type)
     chk = dict(solape_CHL_ARG=g['CHL'].intersection(g['ARG']).area - BASE['CHL'].intersection(BASE['ARG']).area, solape_pendiente=pend.intersection(unary_union([g['CHL'], g['ARG']])).area,
                solape_regiones=sum(g[a].intersection(g[b]).area - BASE[a].intersection(BASE[b]).area for a, b in itertools.combinations(('CL-MA', 'CL-AI', 'AR-Z'), 2)),
                paises_cobertura=unary_union([g['CHL'], g['ARG'], pend]).symmetric_difference(unary_union([BASE['CHL'], BASE['ARG'], BASE['SPI']])).area,
-               regiones_vs_paises=unary_union([g['CL-MA'], g['CL-AI'], g['AR-Z']]).intersection(LOC).symmetric_difference(unary_union([g['CHL'], g['ARG']]).intersection(LOC)).area)
+               regiones_vs_paises=abs(g['CL-MA'].intersection(LOC).area + g['CL-AI'].intersection(LOC).area - g['CHL'].intersection(LOC).area) + abs(g['AR-Z'].intersection(LOC).area - g['ARG'].intersection(LOC).area))
     assert all(abs(x) < TOL for x in chk.values()), (v, chk)
     caja = box(*LOC.buffer(1e-6).bounds)                              # fuera de la zona tocada, los vértices son los de la base
     for k in g:

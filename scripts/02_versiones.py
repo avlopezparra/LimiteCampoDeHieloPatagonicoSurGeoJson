@@ -10,7 +10,7 @@ Uso: python scripts/02_versiones.py
 import json, itertools, xml.etree.ElementTree as ET
 from pathlib import Path
 from shapely.geometry import LineString, Point, shape, mapping, box
-from shapely.ops import unary_union, polygonize
+from shapely.ops import unary_union, polygonize, split
 from pyproj import Geod
 
 AQUI = Path(__file__).resolve().parent.parent; OUT = AQUI / 'geojson'; COMP = AQUI / 'comprobaciones'; (OUT / 'versiones').mkdir(exist_ok=True)
@@ -106,23 +106,31 @@ VERS = {   # versión -> (cadena que limita a Chile, cadena que limita a Argenti
     'poligonal_1991': ('poligonal_1991', 'poligonal_1991', 'Límite … según la propuesta poligonal de 1991.svg'),
     'limite_1898': ('limite_1898', 'limite_1898', 'Límite histórico … de 1898 en base a los hitos acordados descritos por el perito Moreno en sus memorias.svg'),
 }
+# El límite Aysén-Magallanes de la base termina en la frontera de la base apuntando al Fitz Roy (su prolongación recta pasa a unos 400 m de la cumbre).
+# Donde Chile gana terreno al este de ese punto, el límite regional se prolonga en línea recta hasta la cumbre del Fitz Roy.
+FIN_REG = tuple(next(f for f in carga(NE / 'chl_arg_per_bol_10m_lineas_regionales.geojson') if (f['properties']['NAME'] or '').startswith('Aisén del General Carlos Ibáñez del Campo - Magallanes'))['geometry']['coordinates'][-1])
+e = 1e-6; CORTE = LineString([(FIN_REG[0] - e * (CUMBRE[0] - FIN_REG[0]), FIN_REG[1] - e * (CUMBRE[1] - FIN_REG[1])), CUMBRE])    # arranca 0,01 m antes para cortar el borde con seguridad
 def partes(g): return [p for p in getattr(g, 'geoms', [g]) if not p.is_empty and p.geom_type == 'Polygon']
 def delta(nuevo, viejo): return round(km2(nuevo.difference(viejo)) - km2(viejo.difference(nuevo)), 2)
 TOL = 2e-9                                                           # grados², unos 16 m²: la base ya trae astillas de ese orden entre países y regiones
 RES = dict(ajustes_laguna_del_desierto=AJ, laguna_del_desierto_km2=round(km2(Z_LDD), 2), versiones={}, criterio_regiones=
-           'Lo que gana Chile fuera de sus regiones de la base se asigna entero a la región chilena con la que más contacto tiene; el límite Aysén-Magallanes de la base no se prolonga.')
+           'El límite Aysén-Magallanes de la base se prolonga en línea recta desde su extremo en la frontera de la base hasta la cumbre del Fitz Roy; cada trozo que gana Chile va a la región chilena con la que más contacto tiene.',
+           prolongacion_limite_regional=dict(desde=FIN_REG, hasta=CUMBRE, largo_km=round(dist(FIN_REG, CUMBRE) / 1000, 2)))
 GEO = {}
 for v, (cw, ce, commons) in VERS.items():
     LOC = local(cw, ce); lado_chl = LOC.intersection(OESTE[cw]); lado_arg = LOC.difference(OESTE[ce]); pend = LOC.difference(lado_chl).difference(lado_arg)
     g = {'CHL': unary_union([BASE['CHL'].difference(LOC), lado_chl]), 'ARG': unary_union([BASE['ARG'].difference(LOC), lado_arg]),
          'AR-Z': unary_union([BASE['AR-Z'].difference(LOC), lado_arg])}
+    zona_v = box(*LOC.buffer(1e-6).bounds); chl_v = g['CHL'].intersection(zona_v)
+    g['AR-Z'] = unary_union([p for p in partes(g['AR-Z']) if p.area > 1e-9])   # la base trae astillas de Santa Cruz (unos 80 m²) al oeste de la frontera: sueltas dentro de Chile, se descartan y pasan a la región chilena vecina
     gan = {'CL-MA': [], 'CL-AI': []}
-    for p in partes(lado_chl.difference(unary_union([BASE['CL-MA'], BASE['CL-AI']]))):
-        if p.area < 1e-12: continue
+    for p in [q for p0 in partes(chl_v.difference(unary_union([BASE['CL-MA'], BASE['CL-AI']]))) for q in partes(split(p0, CORTE))]:
+        if p.area < 1e-13: continue
         gan[max(gan, key=lambda r: p.buffer(1e-5).intersection(BASE[r]).area)].append(p)
     for r in gan: g[r] = unary_union([BASE[r].difference(LOC), BASE[r].intersection(lado_chl)] + gan[r])
+    g = {k: unary_union(partes(x)) for k, x in g.items()}             # fuera las líneas sueltas que deja una intersección de bordes que solo se tocan
     # comprobaciones
-    for k, x in g.items(): assert x.is_valid and not x.is_empty, (v, k)
+    for k, x in g.items(): assert x.is_valid and not x.is_empty and x.geom_type in ('Polygon', 'MultiPolygon'), (v, k, x.geom_type)
     chk = dict(solape_CHL_ARG=g['CHL'].intersection(g['ARG']).area - BASE['CHL'].intersection(BASE['ARG']).area, solape_pendiente=pend.intersection(unary_union([g['CHL'], g['ARG']])).area,
                solape_regiones=sum(g[a].intersection(g[b]).area - BASE[a].intersection(BASE[b]).area for a, b in itertools.combinations(('CL-MA', 'CL-AI', 'AR-Z'), 2)),
                paises_cobertura=unary_union([g['CHL'], g['ARG'], pend]).symmetric_difference(unary_union([BASE['CHL'], BASE['ARG'], BASE['SPI']])).area,

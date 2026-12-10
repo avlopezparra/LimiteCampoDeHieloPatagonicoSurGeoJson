@@ -64,7 +64,7 @@ Otros archivos de la categoría, no usados como geometría: mapas históricos es
 5. **Línea Moreno–Torre.** Su inicio va al vértice más cercano de la pretensión argentina (198 m) y su fin a un vértice del tramo de 1998 (8 m).
 6. **Laguna del Desierto.** Las dos pretensiones se juntan al sur en la cumbre del Fitz Roy (2 y 13 m) y al norte en el vértice más cercano de la base (128 y 171 m).
 7. **Versiones.** Todo lo encerrado entre cada límite y los bordes de los polígonos de la base se reasigna: al oeste del límite, Chile; al este, Argentina. Fuera de esa zona los vértices son los de la base.
-8. **Regiones.** Santa Cruz sigue a Argentina. Lo que Chile gana fuera de sus regiones de la base se asigna entero a la región con la que más contacto tiene; el límite Aysén–Magallanes de la base, que llega a la frontera en −73,1412; −49,2158, no se prolonga. En la práctica todo el Campo de Hielo Sur queda en Magallanes y la Laguna del Desierto en Aysén.
+8. **Regiones.** Santa Cruz sigue a Argentina. El límite Aysén–Magallanes de la base termina en la frontera en −73,1412; −49,2158, apuntando al Fitz Roy (su prolongación recta pasa a unos 400 m de la cumbre). Donde Chile gana terreno al este de ese punto, el límite regional se prolonga en línea recta 9,43 km hasta la cumbre del Fitz Roy; cada trozo ganado va a la región con la que tiene contacto. Así, el Campo de Hielo Sur queda en Magallanes y la Laguna del Desierto se reparte: al norte de esa recta, Aysén; al sur, Magallanes. Las astillas de Santa Cruz que la base trae al oeste de la frontera (unos 80 m² cada una) pasan a la región chilena vecina.
 
 No se suaviza ni se redibuja ningún trazado. El detalle de cada ajuste está en `comprobaciones/resumen_trazados.json` y `resumen_versiones.json`.
 
@@ -94,7 +94,7 @@ En la base, el polígono indeterminado de Natural Earth (1455,39 km²) no es de 
 | `acuerdo_1998` | +16,29 | +8,96 | +16,29 | 0 | +8,96 | 1430,14 |
 | `cartografia_argentina` | −587,34 | +2042,73 | −587,34 | 0 | +2042,73 | |
 | `cartografia_chilena_1994_1998` | +1960,72 | −505,34 | +1960,72 | 0 | −505,34 | |
-| `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1960,59 | +479,66 | −984,87 | |
+| `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1977,43 | +462,83 | −984,87 | |
 | `poligonal_1991` | +481,68 | +973,83 | +481,68 | 0 | +973,83 | |
 | `limite_1898` | +2220,62 | −765,24 | +2220,62 | 0 | −765,24 | |
 
@@ -120,4 +120,4 @@ Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen e
 - La línea de 1998 de la Sección A del KML y la frontera LSIB de la base son dos versiones del mismo límite: difieren en unos 14 km² a cada lado.
 - La línea de 1998 Sección A se cruza a sí misma en un par de lazos y la pretensión argentina de la Sección A tiene una espiga junto al nodo sur; se dejaron como están en el KML.
 - La línea Moreno–Torre no tiene atribución en su KML.
-- En la Laguna del Desierto, la pretensión argentina del KML y la frontera de la base no coinciden exactamente: la zona mide 482,57 km², pero la versión anterior a 1994 le suma a Aysén 479,66 km².
+- En la Laguna del Desierto, la pretensión argentina del KML y la frontera de la base no coinciden exactamente: la zona mide 482,57 km², pero la versión anterior a 1994 le suma a Chile 479,54 km² más que la de 1994–1998 (462,83 a Aysén y 16,71 a Magallanes, al sur de la prolongación del límite regional).

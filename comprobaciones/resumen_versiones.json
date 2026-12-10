@@ -48,7 +48,7 @@
     "solape_pendiente": 0.0,
     "solape_regiones": -7.876988992075988e-11,
     "paises_cobertura": 1.586837069772818e-10,
-    "regiones_vs_paises": 1.3877787807814457e-17
+    "regiones_vs_paises": 1.3010426069826053e-17
    }
   },
   "acuerdo_1998_seccion_B_chilena": {
@@ -171,6 +171,78 @@
     "regiones_vs_paises": 8.245456357622305e-11
    }
   },
+  "cartografia_chilena_laguna_en_disputa": {
+   "mapa_commons": "sin mapa propio: pretensión chilena en el Campo de Hielo Sur con la Laguna del Desierto en disputa (antes del laudo de 1994)",
+   "limite_chile": "chile_1994_1998",
+   "limite_argentina": "chile_pre1994",
+   "km2_respecto_base": {
+    "Chile": 1957.75,
+    "Argentina": -984.9,
+    "Provincia de Santa Cruz": -984.89,
+    "Región de Magallanes y de la Antártica Chilena": 1959.22,
+    "Región de Aysén": -1.47
+   },
+   "pendiente_km2": 482.54,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 1963.64,
+    "CL-AI": 4.78
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 0.0,
+    "solape_pendiente": 0.0,
+    "solape_regiones": -1.8036661148541647e-10,
+    "paises_cobertura": 1.586836207983829e-10,
+    "regiones_vs_paises": 7.589415207398531e-17
+   }
+  },
+  "poligonal_1991_laguna_en_disputa": {
+   "mapa_commons": "sin mapa propio: poligonal de 1991 con la Laguna del Desierto en disputa",
+   "limite_chile": "poligonal_1991",
+   "limite_argentina": "poligonal_1991_con_laguna",
+   "km2_respecto_base": {
+    "Chile": 482.96,
+    "Argentina": 490.0,
+    "Provincia de Santa Cruz": 489.99,
+    "Región de Magallanes y de la Antártica Chilena": 484.43,
+    "Región de Aysén": -1.47
+   },
+   "pendiente_km2": 482.57,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 692.11,
+    "CL-AI": 4.78
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 0.0,
+    "solape_pendiente": 2.854286214527385e-17,
+    "solape_regiones": -1.4939828160435765e-10,
+    "paises_cobertura": 1.5868490385937855e-10,
+    "regiones_vs_paises": 8.326672684688674e-16
+   }
+  },
+  "limite_1898_laguna_en_disputa": {
+   "mapa_commons": "sin mapa propio: límite de 1898 con la Laguna del Desierto en disputa",
+   "limite_chile": "limite_1898",
+   "limite_argentina": "limite_1898_con_laguna",
+   "km2_respecto_base": {
+    "Chile": 2217.86,
+    "Argentina": -1245.03,
+    "Provincia de Santa Cruz": -1245.03,
+    "Región de Magallanes y de la Antártica Chilena": 2219.33,
+    "Región de Aysén": -1.47
+   },
+   "pendiente_km2": 482.57,
+   "ganancias_chilenas_asignadas": {
+    "CL-MA": 2222.11,
+    "CL-AI": 4.78
+   },
+   "comprobaciones_grados2": {
+    "solape_CHL_ARG": 4.478730484556093e-18,
+    "solape_pendiente": 4.200927979957588e-17,
+    "solape_regiones": -1.8036661588788552e-10,
+    "paises_cobertura": 1.586837719080211e-10,
+    "regiones_vs_paises": 2.220446049250313e-16
+   }
+  },
   "poligonal_1991": {
    "mapa_commons": "Límite … según la propuesta poligonal de 1991.svg",
    "limite_chile": "poligonal_1991",
@@ -216,7 +288,7 @@
     "solape_pendiente": 0.0,
     "solape_regiones": -1.0183991449702959e-10,
     "paises_cobertura": 1.586835828434718e-10,
-    "regiones_vs_paises": 2.168404344971009e-19
+    "regiones_vs_paises": 0.0
    }
   }
  },
@@ -266,6 +338,20 @@
    "km_de_trazado_reemplazados": 8.91,
    "km_de_frontera_base": 9.51
   },
+  "limite_1898_con_laguna": "sin cambio",
+  "poligonal_1991_con_laguna": {
+   "desde_vertice_base": [
+    -73.20000599999997,
+    -50.82055399999996
+   ],
+   "vertice_del_trazado_reemplazado": [
+    -73.19991265168572,
+    -50.81742902574261
+   ],
+   "metros": 347.7,
+   "km_de_trazado_reemplazados": 8.91,
+   "km_de_frontera_base": 9.51
+  },
   "acuerdo_1998_B_chilena": {
    "desde_vertice_base": [
     -73.14485299999996,
@@ -301,6 +387,8 @@
     "chile_1994_1998": 369.53,
     "argentina": 2804.02,
     "poligonal_1991": 1735.13,
+    "limite_1898_con_laguna": 0.0,
+    "poligonal_1991_con_laguna": 1735.13,
     "acuerdo_1998_B_chilena": 775.61,
     "acuerdo_1998_B_argentina": 2215.98
    },
@@ -309,6 +397,8 @@
     "chile_1994_1998": 482.54,
     "argentina": 3026.29,
     "poligonal_1991": 1965.37,
+    "limite_1898_con_laguna": 109.38,
+    "poligonal_1991_con_laguna": 1482.83,
     "acuerdo_1998_B_chilena": 998.9,
     "acuerdo_1998_B_argentina": 2439.66
    },
@@ -317,6 +407,8 @@
     "chile_pre1994": 0.03,
     "argentina": 2543.78,
     "poligonal_1991": 1482.86,
+    "limite_1898_con_laguna": 109.38,
+    "poligonal_1991_con_laguna": 1482.83,
     "acuerdo_1998_B_chilena": 516.39,
     "acuerdo_1998_B_argentina": 1957.14
    },
@@ -325,6 +417,8 @@
     "chile_pre1994": 0.11,
     "chile_1994_1998": 0.11,
     "poligonal_1991": 2.39,
+    "limite_1898_con_laguna": 0.23,
+    "poligonal_1991_con_laguna": 2.39,
     "acuerdo_1998_B_chilena": 6.07,
     "acuerdo_1998_B_argentina": 6.09
    },
@@ -333,8 +427,30 @@
     "chile_pre1994": 7.85,
     "chile_1994_1998": 7.85,
     "argentina": 1070.93,
+    "limite_1898_con_laguna": 0.03,
+    "poligonal_1991_con_laguna": 0.0,
     "acuerdo_1998_B_chilena": 140.67,
     "acuerdo_1998_B_argentina": 686.62
+   },
+   "limite_1898_con_laguna": {
+    "limite_1898": 482.57,
+    "chile_pre1994": 369.55,
+    "chile_1994_1998": 852.07,
+    "argentina": 3286.58,
+    "poligonal_1991": 2217.69,
+    "poligonal_1991_con_laguna": 1735.13,
+    "acuerdo_1998_B_chilena": 1258.17,
+    "acuerdo_1998_B_argentina": 2698.54
+   },
+   "poligonal_1991_con_laguna": {
+    "limite_1898": 482.6,
+    "chile_pre1994": 7.88,
+    "chile_1994_1998": 490.39,
+    "argentina": 1553.49,
+    "poligonal_1991": 482.57,
+    "limite_1898_con_laguna": 0.03,
+    "acuerdo_1998_B_chilena": 623.24,
+    "acuerdo_1998_B_argentina": 1169.19
    },
    "acuerdo_1998_B_chilena": {
     "limite_1898": 1.08,
@@ -342,6 +458,8 @@
     "chile_1994_1998": 1.97,
     "argentina": 2035.33,
     "poligonal_1991": 1101.21,
+    "limite_1898_con_laguna": 1.08,
+    "poligonal_1991_con_laguna": 1101.21,
     "acuerdo_1998_B_argentina": 1440.76
    },
    "acuerdo_1998_B_argentina": {
@@ -350,6 +468,8 @@
     "chile_1994_1998": 1.97,
     "argentina": 594.59,
     "poligonal_1991": 206.26,
+    "limite_1898_con_laguna": 0.7,
+    "poligonal_1991_con_laguna": 206.26,
     "acuerdo_1998_B_chilena": 0.0
    }
   }

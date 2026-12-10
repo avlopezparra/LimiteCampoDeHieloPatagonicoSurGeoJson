@@ -11,6 +11,8 @@ comprobaciones/  imágenes de control y resúmenes JSON con ajustes, áreas y va
 
 Requiere Python con `shapely`, `pyproj` y `matplotlib`. Los scripts leen la base desde `../natural_earth_fix/out/` (solo lectura).
 
+El archivo `CATALOGO.md` lista todos los GeoJSON, con sus propiedades y cuándo usar cada uno.
+
 ## Fuentes
 
 | Archivo | Contenido |
@@ -52,6 +54,9 @@ La base **no es Natural Earth 6**. Es Natural Earth 10m v5.1.0 con la frontera C
 | `cartografia_chilena_anterior_1994` | «…según la cartografía oficial chilena anterior a 1994», «…antes de 1994», «Southern Patagonian Ice Field dispute before 1994.svg» | La anterior más la pretensión chilena en la Laguna del Desierto |
 | `poligonal_1991` | «…según la propuesta poligonal de 1991» | Poligonal de 1991 |
 | `limite_1898` | «Límite histórico … de 1898 …» (dos SVG y un PNG) | Traza de 1898 |
+| `cartografia_chilena_laguna_en_disputa` | sin mapa propio | Pretensión chilena en el Campo de Hielo Sur, con la Laguna del Desierto en disputa: zona gris entre ambas pretensiones |
+| `poligonal_1991_laguna_en_disputa` | sin mapa propio | Poligonal de 1991, con la Laguna del Desierto en disputa: zona gris entre ambas pretensiones |
+| `limite_1898_laguna_en_disputa` | sin mapa propio | Límite de 1898, con la Laguna del Desierto en disputa: zona gris entre ambas pretensiones |
 
 Todas las versiones de la serie están en los KML; no hubo que extraer nada de los SVG. En `cartografia_argentina`, `poligonal_1991` y `limite_1898` el límite al norte del Fitz Roy es el de la base (laudo de 1994): el mapa de la poligonal en Commons muestra además la Laguna del Desierto «en disputa en 1991», que aquí va aparte en `laguna_del_desierto.geojson`.
 
@@ -105,6 +110,9 @@ En la base, el polígono indeterminado de Natural Earth (1455,39 km²) no es de 
 | `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1977,43 | +462,83 | −984,87 | |
 | `poligonal_1991` | +482,96 | +972,56 | +484,43 | −1,47 | +972,56 | |
 | `limite_1898` | +2217,86 | −762,47 | +2219,33 | −1,47 | −762,47 | |
+| `cartografia_chilena_laguna_en_disputa` | +1957,75 | −984,90 | +1959,22 | −1,47 | −984,89 | 482,54 |
+| `poligonal_1991_laguna_en_disputa` | +482,96 | +490,00 | +484,43 | −1,47 | +489,99 | 482,57 |
+| `limite_1898_laguna_en_disputa` | +2217,86 | −1245,03 | +2219,33 | −1,47 | −1245,03 | 482,57 |
 
 ### Diferencias entre versiones
 
@@ -121,6 +129,30 @@ Cada celda es lo que es chileno según el límite de la fila y argentino según 
 | **1998 + B argentina** | 0,70 | 1,97 | 1,97 | 594,59 | 206,26 | 0 | |
 
 Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen el mismo cordón se cruzan.
+
+### Comparaciones entre pares de límites
+
+«Más al este el primero» es lo que el primer límite deja en Chile y el segundo en Argentina; «más al este el segundo», lo contrario. Todos los pares están en `chs_diferencias_entre_versiones.geojson`.
+
+| Par (`chileno_segun` / `argentino_segun`) | Más al este el primero | Más al este el segundo | Total entre ambos |
+|---|---|---|---|
+| Pretensión chilena anterior a 1998 y pretensión argentina, sin la Laguna del Desierto (`chile_1994_1998` / `argentina`) | 2543,78 | 0,11 | 2543,89 |
+| La misma, con la Laguna del Desierto (`chile_pre1994` / `argentina`) | 3026,29 | 0,11 | 3026,40 |
+| Límite de 1898 y pretensión argentina, sin la Laguna del Desierto (`limite_1898` / `argentina`) | 2804,02 | 0,23 | 2804,25 |
+| La misma, con la Laguna del Desierto (`limite_1898_con_laguna` / `argentina`) | 3286,58 | 0,23 | 3286,81 |
+| Poligonal de 1991 y pretensión argentina, sin la Laguna del Desierto (`poligonal_1991` / `argentina`) | 1070,93 | 2,39 | 1073,32 |
+| La misma, con la Laguna del Desierto (`poligonal_1991_con_laguna` / `argentina`) | 1553,49 | 2,39 | 1555,88 |
+| Límite de 1898 y Acuerdo de 1998 con la Sección B chilena (`limite_1898` / `acuerdo_1998_B_chilena`) | 775,61 | 1,08 | 776,69 |
+| Límite de 1898 y Acuerdo de 1998 con la Sección B argentina (`limite_1898` / `acuerdo_1998_B_argentina`) | 2215,98 | 0,70 | 2216,68 |
+| Límite de 1898 y poligonal de 1991 (`limite_1898` / `poligonal_1991`) | 1735,13 | 0,03 | 1735,16 |
+| Límite de 1898 y pretensión chilena anterior a 1998 (`limite_1898` / `chile_1994_1998`) | 369,53 | 109,41 | 478,94 |
+| Pretensión chilena anterior a 1998 y poligonal de 1991 (`chile_1994_1998` / `poligonal_1991`) | 1482,86 | 7,85 | 1490,71 |
+| Pretensión chilena anterior a 1998 y Acuerdo de 1998 con la Sección B chilena (`chile_1994_1998` / `acuerdo_1998_B_chilena`) | 516,39 | 1,97 | 518,36 |
+| Pretensión chilena anterior a 1998 y Acuerdo de 1998 con la Sección B argentina (`chile_1994_1998` / `acuerdo_1998_B_argentina`) | 1957,14 | 1,97 | 1959,11 |
+| Poligonal de 1991 y Acuerdo de 1998 con la Sección B chilena (`poligonal_1991` / `acuerdo_1998_B_chilena`) | 140,67 | 1101,21 | 1241,88 |
+| Poligonal de 1991 y Acuerdo de 1998 con la Sección B argentina (`poligonal_1991` / `acuerdo_1998_B_argentina`) | 686,62 | 206,26 | 892,88 |
+| Acuerdo de 1998 con la Sección B chilena y pretensión argentina (`acuerdo_1998_B_chilena` / `argentina`) | 2035,33 | 6,07 | 2041,40 |
+| Acuerdo de 1998 con la Sección B argentina y pretensión argentina (`acuerdo_1998_B_argentina` / `argentina`) | 594,59 | 6,09 | 600,68 |
 
 ## Limitaciones
 

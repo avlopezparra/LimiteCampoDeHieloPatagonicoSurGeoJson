@@ -76,6 +76,8 @@ CAD = {
     'chile_1994_1998': une(K6V(CUMBRE), ch_chile),
     'argentina': une(K6V(P), tramo(T['argentina_pre1998_secB'], P, S), tramo(T['argentina_pre1998_secA'], S, DA)),
     'poligonal_1991': une(K6V(P), tramo(T['poligonal_1991'], P, DA)),
+    'limite_1898_con_laguna': une(ch_ldd[::-1], tramo(t98, CUMBRE, DA)),
+    'poligonal_1991_con_laguna': une(ch_ldd[::-1], tramo(K6, CUMBRE, P), tramo(T['poligonal_1991'], P, DA)),
     'acuerdo_1998_B_chilena': une(K6V(N), tramo(T['chile_post1998'], N, S), a98A),
     'acuerdo_1998_B_argentina': une(K6V(N), tramo(T['argentina_post1998'], N, S), a98A),
 }
@@ -85,6 +87,8 @@ DESC = {
     'chile_1994_1998': 'Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)',
     'argentina': 'Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando',
     'poligonal_1991': 'Propuesta poligonal de 1991 (no ratificada)',
+    'limite_1898_con_laguna': 'Límite de 1898 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte',
+    'poligonal_1991_con_laguna': 'Poligonal de 1991 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte',
     'acuerdo_1998_B_chilena': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B',
     'acuerdo_1998_B_argentina': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B',
 }
@@ -128,6 +132,9 @@ VERS = {   # versión -> (cadena que limita a Chile, cadena que limita a Argenti
     'cartografia_argentina': ('argentina', 'argentina', 'Límite … según la cartografía oficial argentina.svg'),
     'cartografia_chilena_1994_1998': ('chile_1994_1998', 'chile_1994_1998', 'Límite … según la cartografía oficial chilena 1994-1998.svg'),
     'cartografia_chilena_anterior_1994': ('chile_pre1994', 'chile_pre1994', 'Límite … según la cartografía oficial chilena anterior a 1994.svg'),
+    'cartografia_chilena_laguna_en_disputa': ('chile_1994_1998', 'chile_pre1994', 'sin mapa propio: pretensión chilena en el Campo de Hielo Sur con la Laguna del Desierto en disputa (antes del laudo de 1994)'),
+    'poligonal_1991_laguna_en_disputa': ('poligonal_1991', 'poligonal_1991_con_laguna', 'sin mapa propio: poligonal de 1991 con la Laguna del Desierto en disputa'),
+    'limite_1898_laguna_en_disputa': ('limite_1898', 'limite_1898_con_laguna', 'sin mapa propio: límite de 1898 con la Laguna del Desierto en disputa'),
     'poligonal_1991': ('poligonal_1991', 'poligonal_1991', 'Límite … según la propuesta poligonal de 1991.svg'),
     'limite_1898': ('limite_1898', 'limite_1898', 'Límite histórico … de 1898 en base a los hitos acordados descritos por el perito Moreno en sus memorias.svg'),
 }
@@ -155,7 +162,8 @@ RES = dict(ajustes_laguna_del_desierto=AJ, laguna_del_desierto_km2=round(km2(Z_L
            prolongacion_limite_regional=dict(desde=FIN_REG, hasta=CUMBRE, largo_km=round(dist(FIN_REG, CUMBRE) / 1000, 2)))
 GEO = {}
 for v, (cw, ce, commons) in VERS.items():
-    LOC = local(cw, ce); lado_chl = LOC.intersection(OESTE[cw]); lado_arg = LOC.difference(OESTE[ce]); pend = unary_union([p for p in partes(LOC.difference(lado_chl).difference(lado_arg)) if p.area > 1e-13])
+    LOC = local(cw, ce); lado_chl = LOC.intersection(OESTE[cw]); lado_arg = LOC.difference(OESTE[ce]).difference(lado_chl);   # donde las dos líneas se cruzan (astillas), manda la chilena
+    pend = unary_union([p for p in partes(LOC.difference(lado_chl).difference(lado_arg)) if p.area > 1e-13])
     g = {'CHL': unary_union([BASE['CHL'].difference(LOC), lado_chl]), 'ARG': unary_union([BASE['ARG'].difference(LOC), lado_arg]),
          'AR-Z': unary_union([BASE['AR-Z'].difference(LOC), lado_arg])}
     zona_v = box(*LOC.buffer(1e-6).bounds); chl_v = g['CHL'].intersection(zona_v)
@@ -179,7 +187,7 @@ for v, (cw, ce, commons) in VERS.items():
         assert all(caja.contains(Point(c)) for c in a ^ b), (v, k)
     feats = [dict(type='Feature', geometry=mapping(g[k]), properties=dict(version=v, nivel='pais' if len(k) == 3 else 'region', codigo=k, nombre=NOMBRE[k],
                   km2=round(km2(g[k]), 1), km2_respecto_base=delta(g[k], BASE[k]))) for k in ('CHL', 'ARG', 'CL-MA', 'CL-AI', 'AR-Z')]
-    if pend.area > 1e-12: feats.append(dict(type='Feature', geometry=mapping(pend), properties=dict(version=v, nivel='pendiente', codigo='SPI', nombre='Sección B pendiente (Acuerdo de 1998)', km2=round(km2(pend), 2))))
+    if pend.area > 1e-12: feats.append(dict(type='Feature', geometry=mapping(pend), properties=dict(version=v, nivel='pendiente', codigo='SPI', nombre='Laguna del Desierto en disputa (hasta el laudo de 1994)' if 'laguna' in v else 'Sección B pendiente (Acuerdo de 1998)', km2=round(km2(pend), 2))))
     escribe(OUT / 'versiones' / f'{v}.geojson', feats); GEO[v] = (g, pend)
     RES['versiones'][v] = dict(mapa_commons=commons, limite_chile=cw, limite_argentina=ce, km2_respecto_base={NOMBRE[k]: delta(g[k], BASE[k]) for k in g}, pendiente_km2=round(km2(pend), 2),
                                ganancias_chilenas_asignadas={r: round(sum(km2(p) for p in ps), 2) for r, ps in gan.items()}, comprobaciones_grados2=chk)

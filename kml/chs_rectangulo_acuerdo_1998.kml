@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<kml xmlns="http://www.opengis.net/kml/2.2"><Document><name>chs_rectangulo_acuerdo_1998</name>
+<Placemark><name>Sección B - (Límite pendiente desde 1998)</name><ExtendedData><Data name="nombre_kml"><value>Sección B - (Límite pendiente desde 1998)</value></Data><Data name="descripcion_kml"><value>Acuerdo entre la República de Chile y la República Argentina para precisar el recorrido del Límite desde el Monte Fitz Roy hasta el Cerro Daudet - Buenos Aires Diciembre 1998</value></Data><Data name="km2"><value>3274.2</value></Data><Data name="kml"><value>kml1_cuestion_limitrofe_chs.kml</value></Data></ExtendedData><Polygon><outerBoundaryIs><LinearRing><coordinates>-73.63333217891726,-49.7916682724999 -72.98333430252305,-49.79166333227266 -72.98334067195883,-49.16666049758161 -73.6333331638577,-49.16666681492592 -73.63333217891726,-49.7916682724999</coordinates></LinearRing></outerBoundaryIs></Polygon></Placemark>
+</Document></kml>

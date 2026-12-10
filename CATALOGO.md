@@ -8,6 +8,7 @@ Guía para elegir el archivo correcto. Todo está en WGS84 (EPSG:4326), coordena
 - **Solo la línea del límite:** `chs_limites_por_version.geojson` (línea completa) o `chs_trazados.geojson` (tramo por tramo).
 - **Área en disputa entre dos límites:** `chs_diferencias_entre_versiones.geojson`, o `chs_zonas*.geojson` para las zonas con nombre.
 - **Base cartográfica:** Natural Earth 10m v5.1.0 con la frontera Chile–Argentina rehecha desde LSIB (no es Natural Earth 6). Los países y regiones de `versiones/` calzan vértice a vértice con esa base fuera de la zona.
+- **Otros formatos:** `shp/` y `kml/` repiten cada archivo de `geojson/` con el mismo nombre y la misma geometría; en los shapefiles los nombres de campo van acortados a 10 caracteres (ver `README.md`).
 - **No usar** `chs_trazados_kml.geojson` para armar polígonos: sus extremos no calzan.
 
 ## `geojson/chs_comparaciones.geojson`

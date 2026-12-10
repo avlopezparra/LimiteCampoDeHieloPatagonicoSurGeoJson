@@ -13,6 +13,15 @@ Requiere Python con `shapely`, `pyproj` y `matplotlib`. Los scripts leen la base
 
 El archivo `CATALOGO.md` lista todos los GeoJSON, con sus propiedades y cuándo usar cada uno.
 
+### Otros formatos
+
+Las carpetas `shp/` y `kml/` traen los mismos datos que `geojson/`, archivo por archivo y con la misma geometría (WGS84). Las genera `scripts/04_shp_y_kml.py`.
+
+- **Shapefile:** un tipo de geometría por archivo, así que los GeoJSON mixtos se reparten con sufijo (`laguna_del_desierto_lineas`, `laguna_del_desierto_poligonos`). Los nombres de campo se acortan a 10 caracteres (`km2_respecto_base` → `km2_base`, `chileno_segun` → `chl_segun`, `argentino_segun` → `arg_segun`, `descripcion` → `descrip`) y los textos de más de 254 bytes se cortan; el texto completo está en el GeoJSON.
+- **KML:** las propiedades van en `ExtendedData`. No confundir con `fuentes/`, que son los KML originales del autor.
+
+Orden de ejecución: `01_trazados_y_zonas.py`, `02_versiones.py`, `03_catalogo.py`, `04_shp_y_kml.py` (este último necesita `pyshp`).
+
 ## Fuentes
 
 | Archivo | Contenido |

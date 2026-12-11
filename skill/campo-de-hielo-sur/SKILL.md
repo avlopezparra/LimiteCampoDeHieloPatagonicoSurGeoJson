@@ -93,9 +93,9 @@ El laudo de 1994 dio casi toda la zona a Argentina, pero cedió a Chile un tramo
 | Cómo quedaría si la Sección B fuera chilena o argentina | `versiones/acuerdo_1998_seccion_B_chilena` / `_argentina` |
 | Cómo lo dibuja Argentina | `versiones/cartografia_argentina` |
 | Cómo lo dibujaba Chile antes de 1998 | `versiones/cartografia_chilena_1994_1998` (o `_anterior_1994` con Laguna del Desierto) |
-| La disputa completa antes de 1998 | `comparaciones/argentina__vs__chile_1994_1998` (2543,89 km²) |
+| La disputa completa antes de 1998 | `comparaciones/argentina__vs__chile_1994_1998` (2546,69 km²) |
 | El límite histórico de 1898 | `versiones/limite_1898` y `chs_hitos_1898` |
-| 1898 frente a la posición argentina | `comparaciones/argentina__vs__limite_1898` (2804,25 km²) |
+| 1898 frente a la posición argentina | `comparaciones/argentina__vs__limite_1898` (2807,05 km²) |
 | La poligonal de 1991 | `versiones/poligonal_1991` |
 | Una sola línea | `limites/<id>` (completa) o `trazados/<id>` (por tramo) |
 

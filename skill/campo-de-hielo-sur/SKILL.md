@@ -59,6 +59,30 @@ Línea del autor de los KML, sin atribución oficial, que separa una franja al n
 ### Laguna del Desierto (`laguna_del_desierto`)
 Disputa distinta, al norte del Fitz Roy, cerrada por el laudo de 1994. Inclúyela solo cuando el relato sea anterior a 1994 o trate de esa disputa.
 
+## Qué tramo es qué en la línea «Acuerdo de 1998»
+
+Los archivos `acuerdo_1998_B_chilena` y `acuerdo_1998_B_argentina` son líneas continuas armadas con tramos de distinto origen. No rotules la línea entera como «Acuerdo de 1998»:
+
+| Tramo | Qué es | Cómo rotularlo |
+|---|---|---|
+| Norte de la Laguna del Desierto → cumbre del Fitz Roy | Límite no disputado, fijado por el laudo de 1994 | «Límite internacional» o «laudo de 1994» |
+| Fitz Roy → punto B (−73,0975; −49,2839) | Tramo definido por el Acuerdo de 1998 | «Acuerdo de 1998» |
+| Punto B → cerro Murallón (−73,4501; −49,7894) | **Pendiente.** En `_B_chilena` es la posición chilena previa a 1998; en `_B_argentina`, la posición argentina | «Posición chilena» / «posición argentina», nunca «Acuerdo de 1998» |
+| Murallón → Daudet (Sección A) | Definido por el Acuerdo de 1998 | «Acuerdo de 1998» |
+
+### Laguna del Desierto después de 1994
+El laudo de 1994 dio casi toda la zona a Argentina, pero cedió a Chile un tramo corto al norte del paso Marconi (cerca de −73,11; −49,14). El límite vigente ahí es la línea reclamada por Argentina **con ese tramo reemplazado**: es la entidad «Límite posterior al laudo de 1994» de `laguna_del_desierto`, y es la que usan todas las líneas de `limites/` al norte del Fitz Roy, salvo `argentina` (que conserva la reclamación argentina completa) y las que llevan la posición chilena (`chile_pre1994`, `*_con_laguna`).
+
+## Convenciones de cartografía (pedidas por el autor)
+
+- **Tramos del Acuerdo de 1998:** rojo continuo.
+- **Posición chilena previa a 1998 en la Sección B:** otro tono (naranjo), punteada, con su propia fila en la leyenda; nunca como parte del acuerdo.
+- **Posición argentina en la Sección B:** azulada, punteada.
+- **Límite no disputado fuera de la zona:** amarillo, como los bordes de Google Earth, sin fila en la leyenda. Sale de la base Natural Earth 10m corregida con LSIB, recortada desde donde terminan estas líneas para no superponerla.
+- **Vocabulario:** «posición» o «reclamación» de cada país, nunca «pretensión».
+- **Nada encimado:** rótulos, recuadros, leyendas y subtítulos sin superponerse; los pines no van en blanco.
+- **En video:** el mapa puede ir a pantalla completa con el entrevistado en una ventana; la leyenda y las cifras, en una columna aparte.
+
 ## Qué usar según el caso
 
 | Quiero mostrar… | Usa |

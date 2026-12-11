@@ -109,7 +109,7 @@ Otros archivos de la categoría, no usados como geometría: mapas históricos es
 8. **Regiones.** Santa Cruz sigue a Argentina. El límite Aysén–Magallanes de la base termina en la frontera en −73,1412; −49,2158, apuntando al Fitz Roy (su prolongación recta pasa a unos 400 m de la cumbre). Donde Chile gana terreno al este de ese punto, el límite regional se prolonga en línea recta 9,43 km hasta la cumbre del Fitz Roy; cada trozo ganado va a la región con la que tiene contacto. Así, el Campo de Hielo Sur queda en Magallanes y la Laguna del Desierto se reparte: al norte de esa recta, Aysén; al sur, Magallanes. Las astillas de Santa Cruz que la base trae al oeste de la frontera (unos 80 m² cada una) pasan a la región chilena vecina.
 
 9. **Paralelo del punto B.** El Acuerdo de 1998 dice que desde el punto B la línea sigue por el paralelo hacia el oeste. En el KML ese borde norte de la Sección B bajaba 805 m en su extremo oeste; ese vértice se llevó a la latitud del punto B (−49,283931) para que el borde quede recto.
-10. **Al norte del Fitz Roy (solo en `versiones/` y `chs_limites_por_version.geojson`).** La frontera de la base es ahí muy esquemática y no pasa por la cumbre (queda a unos 390 m). A pedido del autor, entre el vértice de la base donde se juntan las dos posiciones de la Laguna del Desierto (−49,0°) y la cumbre, los límites usan el «Límite reclamado por Argentina» del KML 4 (la línea del laudo de 1994), y desde la cumbre el tramo de 1998. Por eso todas las versiones, salvo la anterior a 1994, le restan 1,47 km² a Aysén respecto de la base.
+10. **Al norte del Fitz Roy (solo en `versiones/` y `chs_limites_por_version.geojson`).** La frontera de la base es ahí muy esquemática y no pasa por la cumbre (queda a unos 390 m). A pedido del autor, entre el vértice de la base donde se juntan las dos posiciones de la Laguna del Desierto (−49,0°) y la cumbre, los límites usan el **límite posterior al laudo de 1994**: la línea reclamada por Argentina en el KML 4, con el tramo corto al norte del paso Marconi que el laudo cedió a Chile (línea propia en el KML, empalmada al vértice más cercano). Desde la cumbre siguen el tramo de 1998. La línea `argentina` conserva la reclamación argentina completa. Esa línea posterior a 1994 también está en `laguna_del_desierto.geojson`.
 11. **Tramo final hacia el Daudet (solo en `versiones/` y `chs_limites_por_version.geojson`).** Ahí los trazados y la frontera de la base dibujan el mismo cordón con formas distintas y dejaban franjas delgadas. A pedido del autor, cada límite termina siguiendo la frontera de la base desde donde se le acerca a menos de 500 m: la posición argentina y la poligonal de 1991 en sus últimos 9 km, y la Sección A de 1998 en sus últimos 34 km. Los trazados de `chs_trazados.geojson` y las zonas conservan la geometría del KML. El detalle está en `resumen_versiones.json` (`tramo_final_pegado_a_la_base`).
 
 Salvo los pasos 9 a 11, no se suaviza ni se redibuja ningún trazado. El detalle de cada ajuste está en `comprobaciones/resumen_trazados.json` y `resumen_versiones.json`.
@@ -137,17 +137,17 @@ En la base, el polígono indeterminado de Natural Earth (1455,39 km²) no es de 
 
 | Versión | Chile | Argentina | Magallanes | Aysén | Santa Cruz | Pendiente |
 |---|---|---|---|---|---|---|
-| `acuerdo_1998` | +2,58 | +12,07 | +4,05 | −1,47 | +12,07 | 1440,75 |
-| `acuerdo_1998_seccion_B_chilena` | +1443,32 | +12,07 | +1444,80 | −1,47 | +12,07 | |
-| `acuerdo_1998_seccion_B_argentina` | +2,58 | +1452,82 | +4,05 | −1,47 | +1452,82 | |
+| `acuerdo_1998` | +5,38 | +9,27 | +4,05 | +1,33 | +9,27 | 1440,75 |
+| `acuerdo_1998_seccion_B_chilena` | +1446,12 | +9,27 | +1444,80 | +1,33 | +9,27 | |
+| `acuerdo_1998_seccion_B_argentina` | +5,38 | +1450,02 | +4,05 | +1,33 | +1450,02 | |
 | `cartografia_argentina` | −585,93 | +2041,32 | −584,46 | −1,47 | +2041,32 | |
-| `cartografia_chilena_1994_1998` | +1957,75 | −502,36 | +1959,22 | −1,47 | −502,36 | |
+| `cartografia_chilena_1994_1998` | +1960,55 | −505,16 | +1959,22 | +1,33 | −505,16 | |
 | `cartografia_chilena_anterior_1994` | +2440,26 | −984,87 | +1977,43 | +462,83 | −984,87 | |
-| `poligonal_1991` | +482,96 | +972,56 | +484,43 | −1,47 | +972,56 | |
-| `limite_1898` | +2217,86 | −762,47 | +2219,33 | −1,47 | −762,47 | |
-| `cartografia_chilena_laguna_en_disputa` | +1957,75 | −984,90 | +1959,22 | −1,47 | −984,89 | 482,54 |
-| `poligonal_1991_laguna_en_disputa` | +482,96 | +490,00 | +484,43 | −1,47 | +489,99 | 482,57 |
-| `limite_1898_laguna_en_disputa` | +2217,86 | −1245,03 | +2219,33 | −1,47 | −1245,03 | 482,57 |
+| `poligonal_1991` | +485,76 | +969,76 | +484,43 | +1,33 | +969,76 | |
+| `limite_1898` | +2220,66 | −765,27 | +2219,33 | +1,33 | −765,27 | |
+| `cartografia_chilena_laguna_en_disputa` | +1960,55 | −984,90 | +1959,22 | +1,33 | −984,89 | 479,74 |
+| `poligonal_1991_laguna_en_disputa` | +485,76 | +490,00 | +484,43 | +1,33 | +489,99 | 479,77 |
+| `limite_1898_laguna_en_disputa` | +2220,66 | −1245,03 | +2219,33 | +1,33 | −1245,03 | 479,77 |
 
 ### Diferencias entre versiones
 
@@ -155,13 +155,13 @@ Cada celda es lo que es chileno según el límite de la fila y argentino según 
 
 | Chileno según ↓ / argentino según → | 1898 | Chile pre-1994 | Chile 1994–1998 | Argentina | Poligonal 1991 | 1998 + B chilena | 1998 + B argentina |
 |---|---|---|---|---|---|---|---|
-| **1898** | | 369,53 | 369,53 | 2804,02 | 1735,13 | 775,61 | 2215,98 |
-| **Chile pre-1994** | 591,92 | | 482,54 | 3026,29 | 1965,37 | 998,90 | 2439,66 |
-| **Chile 1994–1998** | 109,41 | 0,03 | | 2543,78 | 1482,86 | 516,39 | 1957,14 |
+| **1898** | | 369,53 | 369,53 | 2806,82 | 1735,13 | 775,61 | 2215,98 |
+| **Chile pre-1994** | 589,12 | | 479,74 | 3026,29 | 1962,57 | 996,10 | 2436,86 |
+| **Chile 1994–1998** | 109,41 | 0,03 | | 2546,58 | 1482,86 | 516,39 | 1957,14 |
 | **Argentina** | 0,23 | 0,11 | 0,11 | | 2,39 | 6,07 | 6,09 |
-| **Poligonal 1991** | 0,03 | 7,85 | 7,85 | 1070,93 | | 140,67 | 686,62 |
-| **1998 + B chilena** | 1,08 | 1,97 | 1,97 | 2035,33 | 1101,21 | | 1440,76 |
-| **1998 + B argentina** | 0,70 | 1,97 | 1,97 | 594,59 | 206,26 | 0 | |
+| **Poligonal 1991** | 0,03 | 7,85 | 7,85 | 1073,73 | | 140,67 | 686,62 |
+| **1998 + B chilena** | 1,08 | 1,97 | 1,97 | 2038,13 | 1101,21 | | 1440,76 |
+| **1998 + B argentina** | 0,70 | 1,97 | 1,97 | 597,39 | 206,26 | 0 | |
 
 Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen el mismo cordón se cruzan.
 
@@ -171,11 +171,11 @@ Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen e
 
 | Par (`chileno_segun` / `argentino_segun`) | Más al este el primero | Más al este el segundo | Total entre ambos |
 |---|---|---|---|
-| Posición chilena anterior a 1998 y posición argentina, sin la Laguna del Desierto (`chile_1994_1998` / `argentina`) | 2543,78 | 0,11 | 2543,89 |
+| Posición chilena anterior a 1998 y posición argentina, sin la Laguna del Desierto (`chile_1994_1998` / `argentina`) | 2546,58 | 0,11 | 2546,69 |
 | La misma, con la Laguna del Desierto (`chile_pre1994` / `argentina`) | 3026,29 | 0,11 | 3026,40 |
-| Límite de 1898 y posición argentina, sin la Laguna del Desierto (`limite_1898` / `argentina`) | 2804,02 | 0,23 | 2804,25 |
+| Límite de 1898 y posición argentina, sin la Laguna del Desierto (`limite_1898` / `argentina`) | 2806,82 | 0,23 | 2807,05 |
 | La misma, con la Laguna del Desierto (`limite_1898_con_laguna` / `argentina`) | 3286,58 | 0,23 | 3286,81 |
-| Poligonal de 1991 y posición argentina, sin la Laguna del Desierto (`poligonal_1991` / `argentina`) | 1070,93 | 2,39 | 1073,32 |
+| Poligonal de 1991 y posición argentina, sin la Laguna del Desierto (`poligonal_1991` / `argentina`) | 1073,73 | 2,39 | 1076,12 |
 | La misma, con la Laguna del Desierto (`poligonal_1991_con_laguna` / `argentina`) | 1553,49 | 2,39 | 1555,88 |
 | Límite de 1898 y Acuerdo de 1998 con la Sección B chilena (`limite_1898` / `acuerdo_1998_B_chilena`) | 775,61 | 1,08 | 776,69 |
 | Límite de 1898 y Acuerdo de 1998 con la Sección B argentina (`limite_1898` / `acuerdo_1998_B_argentina`) | 2215,98 | 0,70 | 2216,68 |
@@ -186,8 +186,8 @@ Las cifras menores que unos 10 km² son astillas donde dos trazados que siguen e
 | Posición chilena anterior a 1998 y Acuerdo de 1998 con la Sección B argentina (`chile_1994_1998` / `acuerdo_1998_B_argentina`) | 1957,14 | 1,97 | 1959,11 |
 | Poligonal de 1991 y Acuerdo de 1998 con la Sección B chilena (`poligonal_1991` / `acuerdo_1998_B_chilena`) | 140,67 | 1101,21 | 1241,88 |
 | Poligonal de 1991 y Acuerdo de 1998 con la Sección B argentina (`poligonal_1991` / `acuerdo_1998_B_argentina`) | 686,62 | 206,26 | 892,88 |
-| Acuerdo de 1998 con la Sección B chilena y posición argentina (`acuerdo_1998_B_chilena` / `argentina`) | 2035,33 | 6,07 | 2041,40 |
-| Acuerdo de 1998 con la Sección B argentina y posición argentina (`acuerdo_1998_B_argentina` / `argentina`) | 594,59 | 6,09 | 600,68 |
+| Acuerdo de 1998 con la Sección B chilena y posición argentina (`acuerdo_1998_B_chilena` / `argentina`) | 2038,13 | 6,07 | 2044,20 |
+| Acuerdo de 1998 con la Sección B argentina y posición argentina (`acuerdo_1998_B_argentina` / `argentina`) | 597,39 | 6,09 | 603,48 |
 
 ## Créditos
 

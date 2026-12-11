@@ -21,18 +21,18 @@ dist = lambda a, b: G.inv(a[0], a[1], b[0], b[1])[2]
 km2 = lambda g: abs(G.geometry_area_perimeter(g)[0]) / 1e6
 carga = lambda f: json.load(open(f, encoding='utf-8'))['features']
 
-# (kml, n.º de placemark) -> id, pretensión/acuerdo, país. Interpretación mía donde el KML no lo dice (ver resumen.json).
+# (kml, n.º de placemark) -> id, posición/acuerdo, país. Interpretación mía donde el KML no lo dice (ver resumen.json).
 META = {
     (1, 0): ('traza_hitos_1898', 'Recreación del límite según los hitos de las actas de los peritos de 1898 (Marangunic, Ipinza y Murialdo)', None),
-    (1, 1): ('chile_pre1998_secB', 'Pretensión chilena anterior a 1998, Sección B', 'Chile'),
-    (1, 2): ('chile_pre1998_secA', 'Pretensión chilena anterior a 1998, Sección A', 'Chile'),
-    (1, 3): ('argentina_pre1998_secA', 'Pretensión argentina anterior a 1998, Sección A', 'Argentina'),
-    (1, 4): ('argentina_pre1998_secB', 'Pretensión argentina anterior a 1998, Sección B', 'Argentina'),
+    (1, 1): ('chile_pre1998_secB', 'Posición chilena anterior a 1998, Sección B', 'Chile'),
+    (1, 2): ('chile_pre1998_secA', 'Posición chilena anterior a 1998, Sección A', 'Chile'),
+    (1, 3): ('argentina_pre1998_secA', 'Posición argentina anterior a 1998, Sección A', 'Argentina'),
+    (1, 4): ('argentina_pre1998_secB', 'Posición argentina anterior a 1998, Sección B', 'Argentina'),
     (1, 6): ('acuerdo1998_secB_fitzroy', 'Acuerdo de 1998, Sección B: tramo definido desde el monte Fitz Roy', 'Acuerdo'),
     (1, 7): ('acuerdo1998_secA', 'Acuerdo de 1998, Sección A (límite acordado)', 'Acuerdo'),
     (1, 8): ('poligonal_1991', 'Poligonal de 1991 (acuerdo no ratificado)', 'Acuerdo'),
-    (2, 0): ('chile_post1998', 'Pretensión chilena en la Sección B, recortada a los puntos del Acuerdo de 1998', 'Chile'),
-    (2, 1): ('argentina_post1998', 'Pretensión argentina en la Sección B, limitada al norte por el Acuerdo de 1998', 'Argentina'),
+    (2, 0): ('chile_post1998', 'Posición chilena en la Sección B, recortada a los puntos del Acuerdo de 1998', 'Chile'),
+    (2, 1): ('argentina_post1998', 'Posición argentina en la Sección B, limitada al norte por el Acuerdo de 1998', 'Argentina'),
     (3, 0): ('linea_moreno_torre_post1998', 'Línea entre el cordón Mariano Moreno y el cordón Torre, posterior a 1998 (sin atribución en el KML)', None),
 }
 
@@ -79,21 +79,21 @@ for key in [(1, 3, 0), (1, 4, 0)]: mueve(key, 0, S, 'nodo sur de la base')
 for key in [(1, 0, 0), (1, 2, 0), (1, 3, 0), (1, 7, 0), (1, 8, 0)]: mueve(key, -1, DA, 'vértice del cerro Daudet en la frontera de la base')
 mueve((1, 6, 0), 10, ESQ, 'vértice de la base junto al Fitz Roy (esquina del tramo de 1998)')
 # empalmes entre trazados de los propios KML (para que compartan vértices exactos)
-H = L[1, 1, 0][0]                                   # cerro Huemul, inicio de la parte norte de la pretensión chilena
-mueve((1, 0, 0), 0, H, 'empalme con la pretensión chilena en el Huemul')
+H = L[1, 1, 0][0]                                   # cerro Huemul, inicio de la parte norte de la posición chilena
+mueve((1, 0, 0), 0, H, 'empalme con la posición chilena en el Huemul')
 mueve((1, 0, 1), -1, L[1, 0, 2][-1], 'empalme entre partes de la traza de 1898')
 mueve((1, 1, 0), -1, L[1, 6, 0][0], 'empalme con el inicio del tramo de 1998 en el Fitz Roy')
-C = L[1, 1, 1][-1]                                  # donde se juntan las secciones A y B de la pretensión chilena
-mueve((1, 2, 1), -1, C, 'empalme entre secciones A y B de la pretensión chilena')
+C = L[1, 1, 1][-1]                                  # donde se juntan las secciones A y B de la posición chilena
+mueve((1, 2, 1), -1, C, 'empalme entre secciones A y B de la posición chilena')
 mueve((1, 2, 1), 0, L[1, 2, 0][0], 'empalme entre partes de la Sección A chilena')
 for key in [(1, 1, 1), (2, 0, 1)]:                  # la parte sur parte a 22 m del Huemul: se agrega el Huemul, no se mueve nada
     AJ.append(dict(trazado=META[key[:2]][0], parte=key[2], vertice='nuevo al inicio', de=L[key][0], a=H, metros=round(dist(L[key][0], H), 1),
-                   motivo='segmento de unión agregado entre las dos partes de la pretensión chilena en el Huemul'))
+                   motivo='segmento de unión agregado entre las dos partes de la posición chilena en el Huemul'))
     L[key].insert(0, H)
-P = L[1, 4, 0][-1]                                  # fin de la pretensión argentina pre-1998 = inicio de la poligonal de 1991
-for key in [(1, 6, 0), (1, 0, 1)]: inserta(key, P, 'vértice compartido con el fin de la pretensión argentina pre-1998 y la poligonal de 1991')
-# línea Moreno-Torre: su inicio va al vértice más cercano de la pretensión argentina; su fin, al del tramo de 1998
-mueve((3, 0, 0), 0, min(L[2, 1, 0], key=lambda v: dist(v, L[3, 0, 0][0])), 'vértice más cercano de la pretensión argentina')
+P = L[1, 4, 0][-1]                                  # fin de la posición argentina pre-1998 = inicio de la poligonal de 1991
+for key in [(1, 6, 0), (1, 0, 1)]: inserta(key, P, 'vértice compartido con el fin de la posición argentina pre-1998 y la poligonal de 1991')
+# línea Moreno-Torre: su inicio va al vértice más cercano de la posición argentina; su fin, al del tramo de 1998
+mueve((3, 0, 0), 0, min(L[2, 1, 0], key=lambda v: dist(v, L[3, 0, 0][0])), 'vértice más cercano de la posición argentina')
 mueve((3, 0, 0), -1, min(L[1, 6, 0], key=lambda v: dist(v, L[3, 0, 0][-1])), 'vértice más cercano del tramo de 1998')
 
 # ---------- zonas ----------
@@ -127,14 +127,14 @@ def zona(id_, nombre, g, **extra):
 ZONAS = [   # partición sin solapes
     zona('zona_B_sur', 'Zona B pendiente (post 1998), al sur de la línea Moreno–Torre', B_SUR, estado='pendiente'),
     zona('zona_B_norte_linea_moreno_torre', 'Zona B pendiente (post 1998), entre la línea Moreno–Torre y el paralelo del punto B', B_NORTE, estado='pendiente'),
-    zona('excedente_argentino_pre1998', 'Diferencia entre la pretensión argentina anterior a 1998 y la limitada por el Acuerdo de 1998', ZT, estado='resuelto en 1998 (Chile)'),
-    zona('secA_pre1998_al_oeste_de_1998', 'Sección A: zona entre pretensiones anterior a 1998, al oeste del límite acordado (quedó en Chile)', A_CHL, estado='resuelto en 1998 (Chile)'),
-    zona('secA_pre1998_al_este_de_1998', 'Sección A: zona entre pretensiones anterior a 1998, al este del límite acordado (quedó en Argentina)', A_ARG, estado='resuelto en 1998 (Argentina)'),
+    zona('excedente_argentino_pre1998', 'Diferencia entre la posición argentina anterior a 1998 y la limitada por el Acuerdo de 1998', ZT, estado='resuelto en 1998 (Chile)'),
+    zona('secA_pre1998_al_oeste_de_1998', 'Sección A: zona entre posiciones anterior a 1998, al oeste del límite acordado (quedó en Chile)', A_CHL, estado='resuelto en 1998 (Chile)'),
+    zona('secA_pre1998_al_este_de_1998', 'Sección A: zona entre posiciones anterior a 1998, al este del límite acordado (quedó en Argentina)', A_ARG, estado='resuelto en 1998 (Argentina)'),
 ]
 PRE = [     # agregados (se solapan con los de arriba, por eso van en otro archivo)
-    zona('zona_B_post1998', 'Zona B pendiente desde 1998 (entre ambas pretensiones del KML 2)', ZB, estado='pendiente'),
-    zona('zona_pre1998_secB', 'Zona entre pretensiones anterior a 1998, Sección B', TB),
-    zona('zona_pre1998_secA', 'Zona entre pretensiones anterior a 1998, Sección A', TA),
+    zona('zona_B_post1998', 'Zona B pendiente desde 1998 (entre ambas posiciones del KML 2)', ZB, estado='pendiente'),
+    zona('zona_pre1998_secB', 'Zona entre posiciones anterior a 1998, Sección B', TB),
+    zona('zona_pre1998_secA', 'Zona entre posiciones anterior a 1998, Sección A', TA),
     zona('triangulo_norte_combinado', 'Excedente argentino pre-1998 más la zona B al norte de la línea Moreno–Torre (combinados a pedido)', unary_union([ZT, B_NORTE])),
 ]
 

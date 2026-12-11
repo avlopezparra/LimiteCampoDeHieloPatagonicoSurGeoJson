@@ -226,7 +226,7 @@
     -49.422515
    ],
    "metros": 0.3,
-   "motivo": "empalme con la pretensión chilena en el Huemul"
+   "motivo": "empalme con la posición chilena en el Huemul"
   },
   {
    "trazado": "traza_hitos_1898",
@@ -271,7 +271,7 @@
     -49.79699631002671
    ],
    "metros": 1.6,
-   "motivo": "empalme entre secciones A y B de la pretensión chilena"
+   "motivo": "empalme entre secciones A y B de la posición chilena"
   },
   {
    "trazado": "chile_pre1998_secA",
@@ -301,7 +301,7 @@
     -49.422515
    ],
    "metros": 22.4,
-   "motivo": "segmento de unión agregado entre las dos partes de la pretensión chilena en el Huemul"
+   "motivo": "segmento de unión agregado entre las dos partes de la posición chilena en el Huemul"
   },
   {
    "trazado": "chile_post1998",
@@ -316,7 +316,7 @@
     -49.422515
    ],
    "metros": 22.4,
-   "motivo": "segmento de unión agregado entre las dos partes de la pretensión chilena en el Huemul"
+   "motivo": "segmento de unión agregado entre las dos partes de la posición chilena en el Huemul"
   },
   {
    "trazado": "acuerdo1998_secB_fitzroy",
@@ -331,7 +331,7 @@
     -49.2741906
    ],
    "metros": 0.1,
-   "motivo": "vértice compartido con el fin de la pretensión argentina pre-1998 y la poligonal de 1991"
+   "motivo": "vértice compartido con el fin de la posición argentina pre-1998 y la poligonal de 1991"
   },
   {
    "trazado": "traza_hitos_1898",
@@ -346,7 +346,7 @@
     -49.2741906
    ],
    "metros": 0.1,
-   "motivo": "vértice compartido con el fin de la pretensión argentina pre-1998 y la poligonal de 1991"
+   "motivo": "vértice compartido con el fin de la posición argentina pre-1998 y la poligonal de 1991"
   },
   {
    "trazado": "linea_moreno_torre_post1998",
@@ -361,7 +361,7 @@
     -49.322403
    ],
    "metros": 197.9,
-   "motivo": "vértice más cercano de la pretensión argentina"
+   "motivo": "vértice más cercano de la posición argentina"
   },
   {
    "trazado": "linea_moreno_torre_post1998",

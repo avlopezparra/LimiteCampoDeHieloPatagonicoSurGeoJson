@@ -10,12 +10,12 @@ from pathlib import Path
 AQUI = Path(__file__).resolve().parent.parent
 QUE = {   # archivo -> (qué es, cuándo usarlo)
     'chs_trazados_kml.geojson': ('Los trazados tal como vienen en los KML del autor, sin tocar.', 'Para citar o comparar con la fuente original.'),
-    'chs_trazados.geojson': ('Los mismos trazados con los extremos calzados a la frontera de la base y entre sí.', 'Para dibujar las líneas de cada pretensión o acuerdo por separado.'),
+    'chs_trazados.geojson': ('Los mismos trazados con los extremos calzados a la frontera de la base y entre sí.', 'Para dibujar las líneas de cada posición o acuerdo por separado.'),
     'chs_limites_por_version.geojson': ('Cada límite como una sola línea continua, desde el norte de la Laguna del Desierto hasta el cerro Daudet.', 'Para dibujar un límite completo de una versión con una sola línea.'),
     'chs_zonas.geojson': ('Partición sin solapes de las zonas encerradas entre trazados.', 'Para pintar o medir zonas en disputa sin contar nada dos veces.'),
     'chs_zonas_agregadas.geojson': ('Zonas completas (se solapan entre sí): Sección B pendiente, zonas anteriores a 1998 y triángulo norte.', 'Para mostrar una zona de disputa entera.'),
     'chs_diferencias_entre_versiones.geojson': ('Para cada par ordenado de límites, lo que es chileno según uno y argentino según el otro.', 'Para pintar o medir la diferencia entre dos límites cualesquiera: filtrar por `chileno_segun` y `argentino_segun`.'),
-    'chs_comparaciones.geojson': ('El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par (por ejemplo, pretensión argentina y límite de 1898). Tres pares incluyen además la Laguna del Desierto.', 'Para pintar o medir «línea A contra línea B» de una vez; `km2` es el total y los otros dos campos dicen cuánto queda a cada lado.'),
+    'chs_comparaciones.geojson': ('El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par (por ejemplo, posición argentina y límite de 1898). Tres pares incluyen además la Laguna del Desierto.', 'Para pintar o medir «línea A contra línea B» de una vez; `km2` es el total y los otros dos campos dicen cuánto queda a cada lado.'),
     'laguna_del_desierto.geojson': ('Zona en disputa de la Laguna del Desierto (resuelta por el laudo de 1994) y las líneas del KML.', 'Para mostrar esa disputa por separado.'),
     'chs_rectangulo_acuerdo_1998.geojson': ('Rectángulo de la Sección B pendiente tal como lo define el Acuerdo de 1998 (polígono del KML).', 'Solo como referencia del texto del Acuerdo.'),
     'chs_hitos_1898.geojson': ('Hitos de 1898 (puntos del KML).', 'Para rotular el límite histórico.'),

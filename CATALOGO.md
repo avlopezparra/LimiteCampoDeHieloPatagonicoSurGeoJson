@@ -25,7 +25,7 @@ El trazado del límite de 1898 (`traza_hitos_1898`, `limite_1898` y lo que deriv
 
 ## `geojson/chs_comparaciones.geojson`
 
-El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par (por ejemplo, pretensión argentina y límite de 1898). Tres pares incluyen además la Laguna del Desierto.
+El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par (por ejemplo, posición argentina y límite de 1898). Tres pares incluyen además la Laguna del Desierto.
 
 - **Cuándo usarlo:** Para pintar o medir «línea A contra línea B» de una vez; `km2` es el total y los otros dos campos dicen cuánto queda a cada lado.
 - **Geometría:** MultiPolygon, Polygon; 18 entidades.
@@ -33,24 +33,24 @@ El área completa entre dos líneas del Campo de Hielo Sur, un polígono por par
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `argentina__vs__limite_1898` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» | 2804.25 km² |
-| `argentina__vs__chile_1994_1998` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 2543.89 km² |
-| `argentina__vs__poligonal_1991` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Propuesta poligonal de 1991 (no ratificada)» | 1073.32 km² |
-| `argentina__vs__acuerdo_1998_B_chilena` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 2041.4 km² |
-| `argentina__vs__acuerdo_1998_B_argentina` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 600.68 km² |
-| `limite_1898__vs__chile_1994_1998` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 478.94 km² |
+| `argentina__vs__limite_1898` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» | 2807.05 km² |
+| `argentina__vs__chile_1994_1998` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 2546.69 km² |
+| `argentina__vs__poligonal_1991` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Propuesta poligonal de 1991 (no ratificada)» | 1076.12 km² |
+| `argentina__vs__acuerdo_1998_B_chilena` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B» | 2044.2 km² |
+| `argentina__vs__acuerdo_1998_B_argentina` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B» | 603.48 km² |
+| `limite_1898__vs__chile_1994_1998` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» | 478.94 km² |
 | `limite_1898__vs__poligonal_1991` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Propuesta poligonal de 1991 (no ratificada)» | 1735.16 km² |
-| `limite_1898__vs__acuerdo_1998_B_chilena` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 776.69 km² |
-| `limite_1898__vs__acuerdo_1998_B_argentina` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 2216.68 km² |
-| `chile_1994_1998__vs__poligonal_1991` | Área entre «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Propuesta poligonal de 1991 (no ratificada)» | 1490.7 km² |
-| `chile_1994_1998__vs__acuerdo_1998_B_chilena` | Área entre «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 518.36 km² |
-| `chile_1994_1998__vs__acuerdo_1998_B_argentina` | Área entre «Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 1959.11 km² |
-| `poligonal_1991__vs__acuerdo_1998_B_chilena` | Área entre «Propuesta poligonal de 1991 (no ratificada)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» | 1241.89 km² |
-| `poligonal_1991__vs__acuerdo_1998_B_argentina` | Área entre «Propuesta poligonal de 1991 (no ratificada)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 892.88 km² |
-| `acuerdo_1998_B_chilena__vs__acuerdo_1998_B_argentina` | Área entre «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B» | 1440.76 km² |
-| `argentina__vs__chile_pre1994` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Pretensión chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto» | 3026.41 km² |
-| `argentina__vs__limite_1898_con_laguna` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Límite de 1898 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte» | 3286.81 km² |
-| `argentina__vs__poligonal_1991_con_laguna` | Área entre «Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Poligonal de 1991 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte» | 1555.89 km² |
+| `limite_1898__vs__acuerdo_1998_B_chilena` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B» | 776.69 km² |
+| `limite_1898__vs__acuerdo_1998_B_argentina` | Área entre «Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B» | 2216.68 km² |
+| `chile_1994_1998__vs__poligonal_1991` | Área entre «Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Propuesta poligonal de 1991 (no ratificada)» | 1490.7 km² |
+| `chile_1994_1998__vs__acuerdo_1998_B_chilena` | Área entre «Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B» | 518.36 km² |
+| `chile_1994_1998__vs__acuerdo_1998_B_argentina` | Área entre «Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B» | 1959.11 km² |
+| `poligonal_1991__vs__acuerdo_1998_B_chilena` | Área entre «Propuesta poligonal de 1991 (no ratificada)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B» | 1241.89 km² |
+| `poligonal_1991__vs__acuerdo_1998_B_argentina` | Área entre «Propuesta poligonal de 1991 (no ratificada)» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B» | 892.88 km² |
+| `acuerdo_1998_B_chilena__vs__acuerdo_1998_B_argentina` | Área entre «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B» y «Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B» | 1440.76 km² |
+| `argentina__vs__chile_pre1994` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Posición chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto» | 3026.41 km² |
+| `argentina__vs__limite_1898_con_laguna` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Límite de 1898 al sur del Fitz Roy y posición chilena en la Laguna del Desierto al norte» | 3286.81 km² |
+| `argentina__vs__poligonal_1991_con_laguna` | Área entre «Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando» y «Poligonal de 1991 al sur del Fitz Roy y posición chilena en la Laguna del Desierto al norte» | 1555.89 km² |
 
 ## `geojson/chs_diferencias_entre_versiones.geojson`
 
@@ -91,15 +91,15 @@ Cada límite como una sola línea continua, desde el norte de la Laguna del Desi
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `limite_1898` | Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo) | 315.76 km |
-| `chile_pre1994` | Pretensión chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto | 259.8 km |
-| `chile_1994_1998` | Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994) | 287.5 km |
-| `argentina` | Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando | 369.38 km |
-| `poligonal_1991` | Propuesta poligonal de 1991 (no ratificada) | 297.27 km |
-| `limite_1898_con_laguna` | Límite de 1898 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte | 288.06 km |
-| `poligonal_1991_con_laguna` | Poligonal de 1991 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte | 269.58 km |
-| `acuerdo_1998_B_chilena` | Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B | 340.39 km |
-| `acuerdo_1998_B_argentina` | Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B | 362.88 km |
+| `limite_1898` | Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo) | 315.4 km |
+| `chile_pre1994` | Posición chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto | 259.8 km |
+| `chile_1994_1998` | Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994) | 287.14 km |
+| `argentina` | Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando | 369.38 km |
+| `poligonal_1991` | Propuesta poligonal de 1991 (no ratificada) | 296.91 km |
+| `limite_1898_con_laguna` | Límite de 1898 al sur del Fitz Roy y posición chilena en la Laguna del Desierto al norte | 288.06 km |
+| `poligonal_1991_con_laguna` | Poligonal de 1991 al sur del Fitz Roy y posición chilena en la Laguna del Desierto al norte | 269.58 km |
+| `acuerdo_1998_B_chilena` | Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B | 340.03 km |
+| `acuerdo_1998_B_argentina` | Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B | 362.52 km |
 
 ## `geojson/chs_rectangulo_acuerdo_1998.geojson`
 
@@ -117,7 +117,7 @@ Rectángulo de la Sección B pendiente tal como lo define el Acuerdo de 1998 (po
 
 Los mismos trazados con los extremos calzados a la frontera de la base y entre sí.
 
-- **Cuándo usarlo:** Para dibujar las líneas de cada pretensión o acuerdo por separado.
+- **Cuándo usarlo:** Para dibujar las líneas de cada posición o acuerdo por separado.
 - **Geometría:** LineString; 11 entidades.
 - **Propiedades:** `descripcion_kml`, `id`, `kml`, `largo_km`, `nombre_kml`, `pais`, `partes_kml`, `pretension`.
 
@@ -169,9 +169,9 @@ Partición sin solapes de las zonas encerradas entre trazados.
 |---|---|---|
 | `zona_B_sur` | Zona B pendiente (post 1998), al sur de la línea Moreno–Torre | 1412.3 km² |
 | `zona_B_norte_linea_moreno_torre` | Zona B pendiente (post 1998), entre la línea Moreno–Torre y el paralelo del punto B | 28.46 km² |
-| `excedente_argentino_pre1998` | Diferencia entre la pretensión argentina anterior a 1998 y la limitada por el Acuerdo de 1998 | 140.9 km² |
-| `secA_pre1998_al_oeste_de_1998` | Sección A: zona entre pretensiones anterior a 1998, al oeste del límite acordado (quedó en Chile) | 456.03 km² |
-| `secA_pre1998_al_este_de_1998` | Sección A: zona entre pretensiones anterior a 1998, al este del límite acordado (quedó en Argentina) | 496.11 km² |
+| `excedente_argentino_pre1998` | Diferencia entre la posición argentina anterior a 1998 y la limitada por el Acuerdo de 1998 | 140.9 km² |
+| `secA_pre1998_al_oeste_de_1998` | Sección A: zona entre posiciones anterior a 1998, al oeste del límite acordado (quedó en Chile) | 456.03 km² |
+| `secA_pre1998_al_este_de_1998` | Sección A: zona entre posiciones anterior a 1998, al este del límite acordado (quedó en Argentina) | 496.11 km² |
 
 ## `geojson/chs_zonas_agregadas.geojson`
 
@@ -183,9 +183,9 @@ Zonas completas (se solapan entre sí): Sección B pendiente, zonas anteriores a
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `zona_B_post1998` | Zona B pendiente desde 1998 (entre ambas pretensiones del KML 2) | 1440.76 km² |
-| `zona_pre1998_secB` | Zona entre pretensiones anterior a 1998, Sección B | 1595.84 km² |
-| `zona_pre1998_secA` | Zona entre pretensiones anterior a 1998, Sección A | 952.14 km² |
+| `zona_B_post1998` | Zona B pendiente desde 1998 (entre ambas posiciones del KML 2) | 1440.76 km² |
+| `zona_pre1998_secB` | Zona entre posiciones anterior a 1998, Sección B | 1595.84 km² |
+| `zona_pre1998_secA` | Zona entre posiciones anterior a 1998, Sección A | 952.14 km² |
 | `triangulo_norte_combinado` | Excedente argentino pre-1998 más la zona B al norte de la línea Moreno–Torre (combinados a pedido) | 169.36 km² |
 
 ## `geojson/laguna_del_desierto.geojson`
@@ -193,18 +193,19 @@ Zonas completas (se solapan entre sí): Sección B pendiente, zonas anteriores a
 Zona en disputa de la Laguna del Desierto (resuelta por el laudo de 1994) y las líneas del KML.
 
 - **Cuándo usarlo:** Para mostrar esa disputa por separado.
-- **Geometría:** LineString, Polygon; 7 entidades.
+- **Geometría:** LineString, Polygon; 8 entidades.
 - **Propiedades:** `extremos_calzados`, `id`, `km2`, `kml`, `largo_km`, `nombre`, `nombre_kml`.
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `zona_laguna_del_desierto` | Zona en disputa de la Laguna del Desierto (entre ambas pretensiones; resuelta por el laudo de 1994) | 482.57 km² |
+| `zona_laguna_del_desierto` | Zona en disputa de la Laguna del Desierto (entre ambas posiciones; resuelta por el laudo de 1994) | 482.57 km² |
 | `Límite reclamado por Chile` | Límite reclamado por Chile | 43.59 km |
 | `Límite reclamado por Argentina` | Límite reclamado por Argentina | 71.28 km |
 | `Límite en el mapa del laudo de 1902` | Límite en el mapa del laudo de 1902 | 44.96 km |
 | `Límite en el mapa del demarcador de 1903` | Límite en el mapa del demarcador de 1903 | 48.79 km |
 | `Pequeña porción del límite cedida a Chile por el tribunal arbitral de 1994` | Pequeña porción del límite cedida a Chile por el tribunal arbitral de 1994 | 3.61 km |
 | `Pequeña porción reclamada en algunos mapas por Chile (final del cordón Martínez de Rozas)` | Pequeña porción reclamada en algunos mapas por Chile (final del cordón Martínez de Rozas) | 11.6 km |
+| `Límite posterior al laudo de 1994` | Límite posterior al laudo de 1994 | 70.93 km |
 
 ## `geojson/versiones/acuerdo_1998.geojson`
 
@@ -216,11 +217,11 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+2.58 km² respecto de la base) | 743061.4 km² |
-| `ARG` | Argentina (+12.07 km² respecto de la base) | 2777623.3 km² |
+| `CHL` | Chile (+5.38 km² respecto de la base) | 743064.2 km² |
+| `ARG` | Argentina (+9.27 km² respecto de la base) | 2777620.5 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+4.05 km² respecto de la base) | 122514.2 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
-| `AR-Z` | Provincia de Santa Cruz (+12.07 km² respecto de la base) | 242415.3 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
+| `AR-Z` | Provincia de Santa Cruz (+9.27 km² respecto de la base) | 242412.5 km² |
 | `SPI` | Sección B pendiente (Acuerdo de 1998) | 1440.75 km² |
 
 ## `geojson/versiones/acuerdo_1998_seccion_B_argentina.geojson`
@@ -233,11 +234,11 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+2.58 km² respecto de la base) | 743061.4 km² |
-| `ARG` | Argentina (+1452.82 km² respecto de la base) | 2779064.0 km² |
+| `CHL` | Chile (+5.38 km² respecto de la base) | 743064.2 km² |
+| `ARG` | Argentina (+1450.02 km² respecto de la base) | 2779061.2 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+4.05 km² respecto de la base) | 122514.2 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
-| `AR-Z` | Provincia de Santa Cruz (+1452.82 km² respecto de la base) | 243856.1 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
+| `AR-Z` | Provincia de Santa Cruz (+1450.02 km² respecto de la base) | 243853.3 km² |
 
 ## `geojson/versiones/acuerdo_1998_seccion_B_chilena.geojson`
 
@@ -249,11 +250,11 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+1443.32 km² respecto de la base) | 744502.1 km² |
-| `ARG` | Argentina (+12.07 km² respecto de la base) | 2777623.3 km² |
+| `CHL` | Chile (+1446.12 km² respecto de la base) | 744504.9 km² |
+| `ARG` | Argentina (+9.27 km² respecto de la base) | 2777620.5 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+1444.8 km² respecto de la base) | 123955.0 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
-| `AR-Z` | Provincia de Santa Cruz (+12.07 km² respecto de la base) | 242415.3 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
+| `AR-Z` | Provincia de Santa Cruz (+9.27 km² respecto de la base) | 242412.5 km² |
 
 ## `geojson/versiones/cartografia_argentina.geojson`
 
@@ -281,11 +282,11 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+1957.75 km² respecto de la base) | 745016.5 km² |
-| `ARG` | Argentina (-502.36 km² respecto de la base) | 2777108.8 km² |
+| `CHL` | Chile (+1960.55 km² respecto de la base) | 745019.3 km² |
+| `ARG` | Argentina (-505.16 km² respecto de la base) | 2777106.0 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+1959.22 km² respecto de la base) | 124469.4 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
-| `AR-Z` | Provincia de Santa Cruz (-502.36 km² respecto de la base) | 241900.9 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
+| `AR-Z` | Provincia de Santa Cruz (-505.16 km² respecto de la base) | 241898.1 km² |
 
 ## `geojson/versiones/cartografia_chilena_anterior_1994.geojson`
 
@@ -313,12 +314,12 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+1957.75 km² respecto de la base) | 745016.5 km² |
+| `CHL` | Chile (+1960.55 km² respecto de la base) | 745019.3 km² |
 | `ARG` | Argentina (-984.9 km² respecto de la base) | 2776626.3 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+1959.22 km² respecto de la base) | 124469.4 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
 | `AR-Z` | Provincia de Santa Cruz (-984.89 km² respecto de la base) | 241418.4 km² |
-| `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 482.54 km² |
+| `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 479.74 km² |
 
 ## `geojson/versiones/limite_1898.geojson`
 
@@ -330,11 +331,11 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+2217.86 km² respecto de la base) | 745276.7 km² |
-| `ARG` | Argentina (-762.47 km² respecto de la base) | 2776848.7 km² |
+| `CHL` | Chile (+2220.66 km² respecto de la base) | 745279.5 km² |
+| `ARG` | Argentina (-765.27 km² respecto de la base) | 2776845.9 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+2219.33 km² respecto de la base) | 124729.5 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
-| `AR-Z` | Provincia de Santa Cruz (-762.47 km² respecto de la base) | 241640.8 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
+| `AR-Z` | Provincia de Santa Cruz (-765.27 km² respecto de la base) | 241638.0 km² |
 
 ## `geojson/versiones/limite_1898_laguna_en_disputa.geojson`
 
@@ -346,12 +347,12 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+2217.86 km² respecto de la base) | 745276.7 km² |
+| `CHL` | Chile (+2220.66 km² respecto de la base) | 745279.5 km² |
 | `ARG` | Argentina (-1245.03 km² respecto de la base) | 2776366.2 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+2219.33 km² respecto de la base) | 124729.5 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
 | `AR-Z` | Provincia de Santa Cruz (-1245.03 km² respecto de la base) | 241158.2 km² |
-| `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 482.57 km² |
+| `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 479.77 km² |
 
 ## `geojson/versiones/poligonal_1991.geojson`
 
@@ -363,11 +364,11 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+482.96 km² respecto de la base) | 743541.6 km² |
-| `ARG` | Argentina (+972.56 km² respecto de la base) | 2778583.8 km² |
+| `CHL` | Chile (+485.76 km² respecto de la base) | 743544.4 km² |
+| `ARG` | Argentina (+969.76 km² respecto de la base) | 2778581.0 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+484.43 km² respecto de la base) | 122994.5 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
-| `AR-Z` | Provincia de Santa Cruz (+972.56 km² respecto de la base) | 243375.8 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
+| `AR-Z` | Provincia de Santa Cruz (+969.76 km² respecto de la base) | 243373.0 km² |
 
 ## `geojson/versiones/poligonal_1991_laguna_en_disputa.geojson`
 
@@ -379,12 +380,12 @@ Chile, Argentina, Magallanes, Aysén y Santa Cruz recortados según esta versió
 
 | Entidad | Descripción | Medida |
 |---|---|---|
-| `CHL` | Chile (+482.96 km² respecto de la base) | 743541.6 km² |
+| `CHL` | Chile (+485.76 km² respecto de la base) | 743544.4 km² |
 | `ARG` | Argentina (+490.0 km² respecto de la base) | 2778101.2 km² |
 | `CL-MA` | Región de Magallanes y de la Antártica Chilena (+484.43 km² respecto de la base) | 122994.5 km² |
-| `CL-AI` | Región de Aysén (-1.47 km² respecto de la base) | 103988.7 km² |
+| `CL-AI` | Región de Aysén (+1.33 km² respecto de la base) | 103991.5 km² |
 | `AR-Z` | Provincia de Santa Cruz (+489.99 km² respecto de la base) | 242893.3 km² |
-| `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 482.57 km² |
+| `SPI` | Laguna del Desierto en disputa (hasta el laudo de 1994) | 479.77 km² |
 
 ## Una entidad por archivo
 

@@ -54,13 +54,22 @@ for pm in ET.parse(AQUI / 'fuentes/kml4_laguna_del_desierto.kml').getroot().iter
     if g is not None: LDD[pm.find('k:name', NS).text] = [tuple(map(float, s.split(',')[:2])) for s in g.find('k:coordinates', NS).text.split()]
 ch_ldd, ar_ldd = LDD['Límite reclamado por Chile'], LDD['Límite reclamado por Argentina'][::-1]          # ambos de sur (Fitz Roy) a norte
 LDD['Límite reclamado por Argentina'] = ar_ldd
-LDN = min(FN, key=lambda v: dist(v, ch_ldd[-1]))                 # vértice de la base donde se juntan las dos pretensiones al norte
+LDN = min(FN, key=lambda v: dist(v, ch_ldd[-1]))                 # vértice de la base donde se juntan las dos posiciones al norte
 for nombre, c in (('Límite reclamado por Chile', ch_ldd), ('Límite reclamado por Argentina', ar_ldd)):
     for idx, destino, motivo in ((0, CUMBRE, 'cumbre del Fitz Roy del tramo de 1998'), (-1, LDN, 'vértice de la frontera de la base más cercano')):
         AJ.append(dict(trazado='Laguna del Desierto: ' + nombre, vertice='sur' if idx == 0 else 'norte', metros=round(dist(c[idx], destino), 1), motivo=motivo)); c[idx] = destino
+# El laudo de 1994 dio casi toda la zona a Argentina, salvo un tramo corto al norte del paso Marconi que cedió a Chile (línea propia en el KML).
+# Límite posterior a 1994 = línea reclamada por Argentina con ese tramo reemplazado.
+ced = LDD['Pequeña porción del límite cedida a Chile por el tribunal arbitral de 1994']
+i0, i1 = (min(range(len(ar_ldd)), key=lambda i: dist(ar_ldd[i], e)) for e in (ced[0], ced[-1]))
+if i0 > i1: i0, i1, ced = i1, i0, ced[::-1]
+for i, e, n in ((i0, ced[0], 'sur'), (i1, ced[-1], 'norte')):
+    assert dist(ar_ldd[i], e) < 50; AJ.append(dict(trazado='Tramo cedido a Chile en 1994', vertice=n, metros=round(dist(ar_ldd[i], e), 1), motivo='empalme con el vértice más cercano de la línea reclamada por Argentina'))
+LAUDO = ar_ldd[:i0 + 1] + ced[1:-1] + ar_ldd[i1:]; assert LineString(LAUDO).is_simple
+LDD['Límite posterior al laudo de 1994'] = LAUDO
 Z_LDD = max(polygonize(unary_union([LineString(ch_ldd), LineString(ar_ldd)])), key=lambda p: p.area)
 escribe(OUT / 'laguna_del_desierto.geojson',
-        [dict(type='Feature', geometry=mapping(Z_LDD), properties=dict(id='zona_laguna_del_desierto', nombre='Zona en disputa de la Laguna del Desierto (entre ambas pretensiones; resuelta por el laudo de 1994)', km2=round(km2(Z_LDD), 2)))] +
+        [dict(type='Feature', geometry=mapping(Z_LDD), properties=dict(id='zona_laguna_del_desierto', nombre='Zona en disputa de la Laguna del Desierto (entre ambas posiciones; resuelta por el laudo de 1994)', km2=round(km2(Z_LDD), 2)))] +
         [dict(type='Feature', geometry=mapping(LineString(c)), properties=dict(nombre_kml=n, kml='kml4_laguna_del_desierto.kml', extremos_calzados=n.startswith('Límite reclamado'),
               largo_km=round(G.geometry_length(LineString(c)) / 1000, 2))) for n, c in LDD.items()])
 
@@ -68,13 +77,13 @@ escribe(OUT / 'laguna_del_desierto.geojson',
 ch_chile = une(tramo(T['chile_pre1998_secB'], CUMBRE, C), tramo(T['chile_pre1998_secA'], C, DA))
 a98A = tramo(T['acuerdo1998_secA'], S, DA)
 # Al norte del Fitz Roy la frontera de la base es muy esquemática y no pasa por la cumbre (queda a unos 390 m). A pedido del autor, los límites usan ahí
-# el «Límite reclamado por Argentina» del KML de la Laguna del Desierto (la línea del laudo de 1994) desde el vértice LDN de la base hasta la cumbre, y de ahí el tramo de 1998.
-K6V = lambda x: une(ar_ldd[::-1], tramo(K6, CUMBRE, x))
+# el límite posterior al laudo de 1994 (línea reclamada por Argentina en el KML de la Laguna del Desierto, con el tramo que el laudo cedió a Chile) desde el vértice LDN de la base hasta la cumbre, y de ahí el tramo de 1998.
+K6V = lambda x: une(LAUDO[::-1], tramo(K6, CUMBRE, x))
 CAD = {
     'limite_1898': une(K6V(J), tramo(t98, J, DA)),
     'chile_pre1994': une(ch_ldd[::-1], ch_chile),
     'chile_1994_1998': une(K6V(CUMBRE), ch_chile),
-    'argentina': une(K6V(P), tramo(T['argentina_pre1998_secB'], P, S), tramo(T['argentina_pre1998_secA'], S, DA)),
+    'argentina': une(ar_ldd[::-1], tramo(K6, CUMBRE, P), tramo(T['argentina_pre1998_secB'], P, S), tramo(T['argentina_pre1998_secA'], S, DA)),
     'poligonal_1991': une(K6V(P), tramo(T['poligonal_1991'], P, DA)),
     'limite_1898_con_laguna': une(ch_ldd[::-1], tramo(t98, CUMBRE, DA)),
     'poligonal_1991_con_laguna': une(ch_ldd[::-1], tramo(K6, CUMBRE, P), tramo(T['poligonal_1991'], P, DA)),
@@ -83,14 +92,14 @@ CAD = {
 }
 DESC = {
     'limite_1898': 'Límite histórico de 1898 según los hitos de los peritos (recreación de Marangunic, Ipinza y Murialdo)',
-    'chile_pre1994': 'Pretensión chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto',
-    'chile_1994_1998': 'Pretensión chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)',
-    'argentina': 'Pretensión argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando',
+    'chile_pre1994': 'Posición chilena anterior a 1994: Campo de Hielo Sur y Laguna del Desierto',
+    'chile_1994_1998': 'Posición chilena entre 1994 y 1998 (Campo de Hielo Sur; al norte del Fitz Roy, laudo de 1994)',
+    'argentina': 'Posición argentina anterior a 1998, que la cartografía oficial argentina sigue mostrando',
     'poligonal_1991': 'Propuesta poligonal de 1991 (no ratificada)',
-    'limite_1898_con_laguna': 'Límite de 1898 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte',
-    'poligonal_1991_con_laguna': 'Poligonal de 1991 al sur del Fitz Roy y pretensión chilena en la Laguna del Desierto al norte',
-    'acuerdo_1998_B_chilena': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión chilena en la Sección B',
-    'acuerdo_1998_B_argentina': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la pretensión argentina en la Sección B',
+    'limite_1898_con_laguna': 'Límite de 1898 al sur del Fitz Roy y posición chilena en la Laguna del Desierto al norte',
+    'poligonal_1991_con_laguna': 'Poligonal de 1991 al sur del Fitz Roy y posición chilena en la Laguna del Desierto al norte',
+    'acuerdo_1998_B_chilena': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición chilena en la Sección B',
+    'acuerdo_1998_B_argentina': 'Acuerdo de 1998 (Sección A y tramo del Fitz Roy) con la posición argentina en la Sección B',
 }
 # Tramo final hacia el Daudet: ahí los trazados y la frontera de la base dibujan el mismo cordón con formas distintas y dejaban franjas delgadas.
 # A pedido del autor, cada cadena termina siguiendo la frontera de la base (no la geometría del KML) desde donde se le acerca a menos de 500 m:
@@ -127,12 +136,12 @@ def local(*cads):
     return caras(BORDES + [LineString(CAD[c]) for c in cads])
 VERS = {   # versión -> (cadena que limita a Chile, cadena que limita a Argentina, mapa de Commons)
     'acuerdo_1998': ('acuerdo_1998_B_argentina', 'acuerdo_1998_B_chilena', 'Límite … según el Acuerdo de 1998 (en uso en la cartografía oficial chilena actual).svg; Southern Patagonian Ice Field border.svg'),
-    'acuerdo_1998_seccion_B_chilena': ('acuerdo_1998_B_chilena', 'acuerdo_1998_B_chilena', 'sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Chile (pretensión chilena posterior a 1998)'),
-    'acuerdo_1998_seccion_B_argentina': ('acuerdo_1998_B_argentina', 'acuerdo_1998_B_argentina', 'sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Argentina (pretensión argentina posterior a 1998)'),
+    'acuerdo_1998_seccion_B_chilena': ('acuerdo_1998_B_chilena', 'acuerdo_1998_B_chilena', 'sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Chile (posición chilena posterior a 1998)'),
+    'acuerdo_1998_seccion_B_argentina': ('acuerdo_1998_B_argentina', 'acuerdo_1998_B_argentina', 'sin mapa propio: Acuerdo de 1998 con la Sección B pendiente entera para Argentina (posición argentina posterior a 1998)'),
     'cartografia_argentina': ('argentina', 'argentina', 'Límite … según la cartografía oficial argentina.svg'),
     'cartografia_chilena_1994_1998': ('chile_1994_1998', 'chile_1994_1998', 'Límite … según la cartografía oficial chilena 1994-1998.svg'),
     'cartografia_chilena_anterior_1994': ('chile_pre1994', 'chile_pre1994', 'Límite … según la cartografía oficial chilena anterior a 1994.svg'),
-    'cartografia_chilena_laguna_en_disputa': ('chile_1994_1998', 'chile_pre1994', 'sin mapa propio: pretensión chilena en el Campo de Hielo Sur con la Laguna del Desierto en disputa (antes del laudo de 1994)'),
+    'cartografia_chilena_laguna_en_disputa': ('chile_1994_1998', 'chile_pre1994', 'sin mapa propio: posición chilena en el Campo de Hielo Sur con la Laguna del Desierto en disputa (antes del laudo de 1994)'),
     'poligonal_1991_laguna_en_disputa': ('poligonal_1991', 'poligonal_1991_con_laguna', 'sin mapa propio: poligonal de 1991 con la Laguna del Desierto en disputa'),
     'limite_1898_laguna_en_disputa': ('limite_1898', 'limite_1898_con_laguna', 'sin mapa propio: límite de 1898 con la Laguna del Desierto en disputa'),
     'poligonal_1991': ('poligonal_1991', 'poligonal_1991', 'Límite … según la propuesta poligonal de 1991.svg'),
